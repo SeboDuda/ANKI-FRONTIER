@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://v4wt2tweu2gk"]
+
+[ext_resource type="Script" uid="uid://dxwkjqa1irpw4" path="res://src/CameraScript.cs" id="1_wq806"]
+
+[node name="CameraScene" type="Node2D" unique_id=1867770069]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=451879409]
+script = ExtResource("1_wq806")

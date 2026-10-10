@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# C# / Mono build outputs
+.vs/
+.idea/
+bin/
+obj/
+*.user
+*.userprefs
+*.sln.docstates
+
+# System & OS files
+.DS_Store
+Thumbs.db
