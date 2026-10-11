@@ -16,18 +16,12 @@ public partial class HudScript : CanvasLayer
 		_creditsLabel = GetNodeOrNull<Label>("%Credits");
 		_scienceLabel = GetNodeOrNull<Label>("%SciencePoints");
 
-		GD.Print($"[HUD] Location Node: {_locationLabel?.Name ?? "NULL"} (Instance ID: {_locationLabel?.GetInstanceId()})");
-        GD.Print($"[HUD] Credits Node:  {_creditsLabel?.Name ?? "NULL"} (Instance ID: {_creditsLabel?.GetInstanceId()})");
-        GD.Print($"[HUD] Science Node:  {_scienceLabel?.Name ?? "NULL"} (Instance ID: {_scienceLabel?.GetInstanceId()})");
-
 		if (GameManager.Instance != null)
 		{
 			GameManager.Instance.OnDataChanged += UpdateUI;
-			GD.Print("This happened");
 		}
 
 		UpdateUI();
-		GD.Print("This happened too");
 	}
 
     public override void _ExitTree()
@@ -35,7 +29,6 @@ public partial class HudScript : CanvasLayer
         if (GameManager.Instance != null)
 		{
 			GameManager.Instance.OnDataChanged -= UpdateUI;
-			GD.Print("This ran sometime...");
 		}
     }
 
@@ -43,7 +36,6 @@ public partial class HudScript : CanvasLayer
 	{
 		if (GameManager.Instance == null)
 		{
-			GD.Print("GameManager instance was null;");
 			return;
 		}
 

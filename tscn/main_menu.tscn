@@ -41,6 +41,7 @@ theme_override_constants/separation = 15
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "AN-KI Frontier"
+horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1792227923]
 layout_mode = 2
@@ -50,19 +51,26 @@ size_flags_vertical = 3
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Start" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1535086184]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1448642606]
+layout_mode = 2
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer/HBoxContainer" unique_id=1535086184]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Start Game"
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=777457834]
+[node name="Load" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer/HBoxContainer" unique_id=777457834]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Load Game"
 
 [node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=292240242]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Credits"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=2106295857]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Quit Game
 "
