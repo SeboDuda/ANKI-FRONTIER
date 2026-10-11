@@ -18,6 +18,7 @@ public partial class MainMenu : Control
 
 		_startButton.Pressed += OnStartPressed;
 		_quitButton.Pressed += OnQuitPressed;
+		
 	}
 
     public override void _ExitTree()
