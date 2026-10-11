@@ -2,8 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="1_407eg"]
 [ext_resource type="PackedScene" uid="uid://v4wt2tweu2gk" path="res://tscn/CameraScene.tscn" id="2_juix7"]
+[ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="3_oqsxg"]
 
-[node name="Node2D" type="Node2D" unique_id=62457855]
+[node name="Earth" type="Node2D" unique_id=62457855]
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1307599072]
 scale = Vector2(0.5, 0.5)
@@ -14,3 +15,5 @@ position = Vector2(200, 0)
 texture = ExtResource("1_407eg")
 
 [node name="CameraScene" parent="." unique_id=1867770069 instance=ExtResource("2_juix7")]
+
+[node name="HUD" parent="." unique_id=1152822201 instance=ExtResource("3_oqsxg")]

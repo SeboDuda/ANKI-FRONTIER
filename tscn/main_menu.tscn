@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cgj3kes0ckvuo"]
+
+[ext_resource type="Script" uid="uid://c4cncooi63rxo" path="res://src/MainMenu.cs" id="1_hpdlp"]
+
+[node name="MainMenu" type="Control" unique_id=2004734859]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hpdlp")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=6077704]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1029175048]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -31.5
+offset_right = 20.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=153723367]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1132827051]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "AN-KI Frontier"
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1792227923]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1897048717]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1535086184]
+layout_mode = 2
+text = "Start Game"
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=777457834]
+layout_mode = 2
+text = "Load Game"
+
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=292240242]
+layout_mode = 2
+text = "Credits"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=2106295857]
+layout_mode = 2
+text = "Quit Game
+"

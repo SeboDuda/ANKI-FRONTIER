@@ -11,16 +11,22 @@ config_version=5
 [application]
 
 config/name="ANKI Frontier"
-run/main_scene="uid://yg5a6pccny5j"
+run/main_scene="uid://cgj3kes0ckvuo"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://0u0fuocekpqp"
 
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
 
 [dotnet]
 

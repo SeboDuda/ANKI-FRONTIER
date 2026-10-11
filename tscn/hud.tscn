@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ckpule2dogj4m"]
+
+[ext_resource type="Script" uid="uid://ctyowls2e7fc7" path="res://src/HudScript.cs" id="1_cdsxa"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1152822201]
+script = ExtResource("1_cdsxa")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=986835373]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 43.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1772569657]
+layout_mode = 2
+
+[node name="Location" type="Label" parent="MarginContainer/HBoxContainer" unique_id=38457489]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Credits" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2047512680]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="SciencePoints" type="Label" parent="MarginContainer/HBoxContainer" unique_id=210398295]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
