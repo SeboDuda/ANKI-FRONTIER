@@ -5,4 +5,6 @@
 [node name="CameraScene" type="Node2D" unique_id=1867770069]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=451879409]
+limit_left = -960
+limit_right = 960
 script = ExtResource("1_wq806")

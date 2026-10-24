@@ -1,17 +1,25 @@
 [gd_scene format=3 uid="uid://yg5a6pccny5j"]
 
 [ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="1_407eg"]
+[ext_resource type="Texture2D" uid="uid://c6r72t8rj7xfn" path="res://sprites/earth_background.png" id="1_wdy6y"]
 [ext_resource type="PackedScene" uid="uid://v4wt2tweu2gk" path="res://tscn/CameraScene.tscn" id="2_juix7"]
 [ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="3_oqsxg"]
 
 [node name="Earth" type="Node2D" unique_id=62457855]
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1506021483]
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=2140719308]
+texture = ExtResource("1_wdy6y")
+
 [node name="Icon" type="Sprite2D" parent="." unique_id=1307599072]
+position = Vector2(-199, 69)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_407eg")
 
 [node name="Icon2" type="Sprite2D" parent="." unique_id=1041499985]
-position = Vector2(200, 0)
+position = Vector2(383, 36)
 texture = ExtResource("1_407eg")
 
 [node name="CameraScene" parent="." unique_id=1867770069 instance=ExtResource("2_juix7")]
