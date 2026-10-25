@@ -21,14 +21,14 @@ public partial class GameManager : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		// Creates Singleton but only 1
+		// Creates Autoload but only 1
 		if (Instance == null)
 		{
 			Instance = this;
 		}
 		else
 		{
-			QueueFree(); //Deletes Singleton duplicates;
+			QueueFree(); //Deletes Autoload duplicates;
 		}
 	}
 

@@ -4,6 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://c6r72t8rj7xfn" path="res://sprites/earth_background.png" id="1_wdy6y"]
 [ext_resource type="PackedScene" uid="uid://v4wt2tweu2gk" path="res://tscn/CameraScene.tscn" id="2_juix7"]
 [ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="3_oqsxg"]
+[ext_resource type="Script" uid="uid://yq8lh1khd2bi" path="res://src/CollisionCheck.cs" id="3_ymoc1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfc43"]
+size = Vector2(128, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1v8d"]
+size = Vector2(128, 128)
 
 [node name="Earth" type="Node2D" unique_id=62457855]
 
@@ -13,14 +20,25 @@ texture_filter = 1
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=2140719308]
 texture = ExtResource("1_wdy6y")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1307599072]
-position = Vector2(-199, 69)
-scale = Vector2(0.5, 0.5)
+[node name="MissionControl" type="Sprite2D" parent="." unique_id=1593897473]
+position = Vector2(0, 38)
 texture = ExtResource("1_407eg")
 
-[node name="Icon2" type="Sprite2D" parent="." unique_id=1041499985]
-position = Vector2(383, 36)
+[node name="MissionControl" type="Area2D" parent="MissionControl" unique_id=1703780873]
+script = ExtResource("3_ymoc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MissionControl/MissionControl" unique_id=18829097]
+shape = SubResource("RectangleShape2D_yfc43")
+
+[node name="Hangar" type="Sprite2D" parent="." unique_id=2029758116]
+position = Vector2(340, 38)
 texture = ExtResource("1_407eg")
+
+[node name="Hangar" type="Area2D" parent="Hangar" unique_id=790574604]
+script = ExtResource("3_ymoc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hangar/Hangar" unique_id=643898194]
+shape = SubResource("RectangleShape2D_h1v8d")
 
 [node name="CameraScene" parent="." unique_id=1867770069 instance=ExtResource("2_juix7")]
 
