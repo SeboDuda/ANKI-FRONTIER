@@ -19,8 +19,10 @@ public partial class CollisionCheck : Area2D
 
     public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
     {
-        if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left)
+        if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left && mouseButton.Pressed)
 		{
+			GetViewport().SetInputAsHandled();
+
 			if(Name == "Hangar")
 			{
 				return;

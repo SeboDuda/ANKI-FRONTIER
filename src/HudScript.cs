@@ -19,9 +19,22 @@ public partial class HudScript : CanvasLayer
 		if (GameManager.Instance != null)
 		{
 			GameManager.Instance.OnDataChanged += UpdateUI;
+			UpdateUI();
+		}
+		else
+		{
+			CallDeferred(MethodName.InitializeHUD);
 		}
 
-		UpdateUI();
+	}
+
+	private void InitializeHUD()
+	{
+		if(GameManager.Instance != null)
+		{
+			GameManager.Instance.OnDataChanged += UpdateUI;
+			UpdateUI();
+		}
 	}
 
     public override void _ExitTree()

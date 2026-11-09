@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="1_407eg"]
 [ext_resource type="Texture2D" uid="uid://c6r72t8rj7xfn" path="res://sprites/earth_background.png" id="1_wdy6y"]
+[ext_resource type="Texture2D" uid="uid://cog5htjfge4tl" path="res://sprites/MC_prototype.png" id="2_7v0al"]
 [ext_resource type="PackedScene" uid="uid://v4wt2tweu2gk" path="res://tscn/CameraScene.tscn" id="2_juix7"]
 [ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="3_oqsxg"]
 [ext_resource type="Script" uid="uid://yq8lh1khd2bi" path="res://src/CollisionCheck.cs" id="3_ymoc1"]
@@ -22,7 +23,7 @@ texture = ExtResource("1_wdy6y")
 
 [node name="MissionControl" type="Sprite2D" parent="." unique_id=1593897473]
 position = Vector2(0, 38)
-texture = ExtResource("1_407eg")
+texture = ExtResource("2_7v0al")
 
 [node name="MissionControl" type="Area2D" parent="MissionControl" unique_id=1703780873]
 script = ExtResource("3_ymoc1")
