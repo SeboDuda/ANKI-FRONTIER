@@ -8,6 +8,9 @@ public partial class HudScript : CanvasLayer
 	private Label _creditsLabel;
 	private Label _scienceLabel;
 
+	[Export] private Button _settingsButton;
+	[Export] private SettingsMenu _settingsMenu;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -15,6 +18,8 @@ public partial class HudScript : CanvasLayer
 		_locationLabel = GetNodeOrNull<Label>("%Location");
 		_creditsLabel = GetNodeOrNull<Label>("%Credits");
 		_scienceLabel = GetNodeOrNull<Label>("%SciencePoints");
+
+		_settingsButton.Pressed += OnSettingsButtonPressed;
 
 		if (GameManager.Instance != null)
 		{
@@ -26,6 +31,11 @@ public partial class HudScript : CanvasLayer
 			CallDeferred(MethodName.InitializeHUD);
 		}
 
+	}
+
+	private void OnSettingsButtonPressed()
+	{
+		_settingsMenu.Open();
 	}
 
 	private void InitializeHUD()

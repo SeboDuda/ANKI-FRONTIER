@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://ckpule2dogj4m"]
 
 [ext_resource type="Script" uid="uid://ctyowls2e7fc7" path="res://src/HudScript.cs" id="1_cdsxa"]
+[ext_resource type="Texture2D" uid="uid://0q2ordeyjnfe" path="res://sprites/CogWheel.png" id="2_pipsf"]
+[ext_resource type="PackedScene" uid="uid://cys830sfff2t1" path="res://tscn/SettingsMenu.tscn" id="3_58nsf"]
 
-[node name="HUD" type="CanvasLayer" unique_id=1152822201]
+[node name="HUD" type="CanvasLayer" unique_id=1152822201 node_paths=PackedStringArray("_settingsButton", "_settingsMenu")]
 script = ExtResource("1_cdsxa")
+_settingsButton = NodePath("SettingsButton")
+_settingsMenu = NodePath("Menu")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=986835373]
 anchors_preset = -1
@@ -37,3 +41,16 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
+
+[node name="SettingsButton" type="Button" parent="." unique_id=2062088782]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+icon = ExtResource("2_pipsf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Menu" parent="." unique_id=355388710 instance=ExtResource("3_58nsf")]

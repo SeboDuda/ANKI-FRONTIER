@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cys830sfff2t1"]
+
+[ext_resource type="Texture2D" uid="uid://yisrr7sqk3be" path="res://sprites/CloseButton.png" id="1_2mwaf"]
+[ext_resource type="Script" uid="uid://d0c270r350v6i" path="res://src/SettingsMenu.cs" id="1_imqub"]
+
+[node name="Menu" type="Control" unique_id=355388710 node_paths=PackedStringArray("_closeMenuButton", "_menuQuitButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_imqub")
+_closeMenuButton = NodePath("StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsHeader/CloseSettings")
+_menuQuitButton = NodePath("StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsButtons/QuitGame")
+
+[node name="StopClicks" type="ColorRect" parent="." unique_id=1727400079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="StopClicks" unique_id=539191743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="StopClicks/PanelContainer" unique_id=1197170539]
+layout_mode = 2
+
+[node name="ContainsAll" type="VBoxContainer" parent="StopClicks/PanelContainer/MarginContainer" unique_id=1193624235]
+layout_mode = 2
+
+[node name="ContainsHeader" type="Control" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll" unique_id=1583773534]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Title" type="Label" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsHeader" unique_id=1770160979]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -306.0
+offset_top = -11.5
+offset_right = 306.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="CloseSettings" type="Button" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsHeader" unique_id=1777456433]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("1_2mwaf")
+flat = true
+icon_alignment = 1
+
+[node name="ContainsButtons" type="VBoxContainer" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll" unique_id=1750729208]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsButtons" unique_id=493051829]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="SaveGame" type="Button" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsButtons/HBoxContainer" unique_id=903306119]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Save"
+
+[node name="LoadGame" type="Button" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsButtons/HBoxContainer" unique_id=1581411059]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Load"
+
+[node name="Button" type="Button" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsButtons" unique_id=1955292778]
+custom_minimum_size = Vector2(295, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Something here"
+
+[node name="QuitGame" type="Button" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll/ContainsButtons" unique_id=1731256118]
+custom_minimum_size = Vector2(295, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit Game"
+
+[node name="SpacerV2" type="Control" parent="StopClicks/PanelContainer/MarginContainer/ContainsAll" unique_id=370312455]
+layout_mode = 2
+size_flags_vertical = 3
