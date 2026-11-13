@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://cij2g1ohliwhc"]
+
+[ext_resource type="FontFile" uid="uid://c6o0v8nwwuc1q" path="res://sprites/fonts/Dej_the_0P's font.ttf" id="1_o06hx"]
+
+[resource]
+Button/fonts/font = ExtResource("1_o06hx")
+Label/fonts/font = ExtResource("1_o06hx")

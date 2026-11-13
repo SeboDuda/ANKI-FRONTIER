@@ -33,6 +33,10 @@ window/stretch/scale_mode="integer"
 
 project/assembly_name="ANKI Frontier"
 
+[gui]
+
+theme/custom="uid://cij2g1ohliwhc"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

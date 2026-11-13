@@ -69,7 +69,7 @@ public partial class HudScript : CanvasLayer
 
 		if (_creditsLabel != null)
 		{
-			_creditsLabel.Text = $"Credits: {GameManager.Instance.Credits:N0}€";
+			_creditsLabel.Text = $"Credits: {GameManager.Instance.Credits:N0}$";
 		}
 
 		if (_scienceLabel != null)
