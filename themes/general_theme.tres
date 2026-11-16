@@ -1,7 +1,19 @@
 [gd_resource type="Theme" format=3 uid="uid://cij2g1ohliwhc"]
 
 [ext_resource type="FontFile" uid="uid://c6o0v8nwwuc1q" path="res://sprites/fonts/Dej_the_0P's font.ttf" id="1_o06hx"]
+[ext_resource type="Texture2D" uid="uid://cxnn7r457nwa0" path="res://sprites/Button_prototype.png" id="2_0bsi3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_af2ih"]
+texture = ExtResource("2_0bsi3")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_58nsf"]
 
 [resource]
 Button/fonts/font = ExtResource("1_o06hx")
+Button/styles/normal = SubResource("StyleBoxTexture_af2ih")
 Label/fonts/font = ExtResource("1_o06hx")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_58nsf")

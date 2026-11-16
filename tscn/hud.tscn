@@ -1,42 +1,49 @@
 [gd_scene format=3 uid="uid://ckpule2dogj4m"]
 
 [ext_resource type="Script" uid="uid://ctyowls2e7fc7" path="res://src/HudScript.cs" id="1_cdsxa"]
+[ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="2_edgae"]
 [ext_resource type="Texture2D" uid="uid://0q2ordeyjnfe" path="res://sprites/CogWheel.png" id="2_pipsf"]
 [ext_resource type="PackedScene" uid="uid://cys830sfff2t1" path="res://tscn/SettingsMenu.tscn" id="3_58nsf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0bsi3"]
+texture = ExtResource("2_edgae")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 
 [node name="HUD" type="CanvasLayer" unique_id=1152822201 node_paths=PackedStringArray("_settingsButton", "_settingsMenu")]
 script = ExtResource("1_cdsxa")
 _settingsButton = NodePath("SettingsButton")
 _settingsMenu = NodePath("Menu")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=986835373]
-anchors_preset = -1
-anchor_top = 0.88100004
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -0.16000366
-grow_horizontal = 2
-grow_vertical = 0
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1955406428]
+offset_right = 87.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0bsi3")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=936696039]
+layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1772569657]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=162897078]
 layout_mode = 2
 
-[node name="Location" type="Label" parent="MarginContainer/HBoxContainer" unique_id=38457489]
+[node name="Location" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=38457489]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Credits" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2047512680]
+[node name="Credits" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2047512680]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 1
 
-[node name="SciencePoints" type="Label" parent="MarginContainer/HBoxContainer" unique_id=210398295]
+[node name="SciencePoints" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=210398295]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -54,3 +61,4 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="Menu" parent="." unique_id=355388710 instance=ExtResource("3_58nsf")]
+visible = false

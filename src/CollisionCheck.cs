@@ -3,7 +3,7 @@ using System;
 
 public partial class CollisionCheck : Area2D
 {
-	// Called when the node enters the scene tree for the first time.
+	bool buildingPressed = false;
 	public override void _Ready()
 	{
 		if(Name == "Hangar")
@@ -17,19 +17,38 @@ public partial class CollisionCheck : Area2D
 		else return;
 	}
 
+	// reset this bool to false if I press anywhere, fixes pressing start game and ending up in MC building
+    public override void _Input(InputEvent @event)
+    {
+        if(@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left && mouseButton.Pressed)
+		{
+			buildingPressed = false;
+		}
+    }
+
+
     public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
     {
-        if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left && mouseButton.Pressed)
+        if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left)
 		{
-			GetViewport().SetInputAsHandled();
-
-			if(Name == "Hangar")
+			// if you press, you press
+			if (mouseButton.Pressed)
 			{
-				return;
+				buildingPressed = true;
 			}
-			else if(Name == "MissionControl")
+			
+			// if you press and CameraScript notices youre not dragging, you press whatever
+			else if (buildingPressed && !CameraScript.isDragging)
 			{
-				GetTree().ChangeSceneToFile("res://tscn/MissionControl.tscn");
+				if (Name == "Hangar")
+				{
+					return;
+				}
+				
+				else if (Name == "MissionControl")
+				{
+					GetTree().ChangeSceneToFile("res://tscn/MissionControl.tscn");
+				}
 			}
 		}
     }
