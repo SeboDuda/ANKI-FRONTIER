@@ -49,6 +49,43 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=112761014]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=979913830]
+layout_mode = 2
+
+[node name="Spacer1" type="Control" parent="MarginContainer/HBoxContainer" unique_id=950028005]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TechTree" type="Button" parent="MarginContainer/HBoxContainer" unique_id=204929507]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tech"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1460045538]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer3" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1176704998]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Map" type="Button" parent="MarginContainer/HBoxContainer" unique_id=398464435]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Map"
+
+[node name="Spacer4" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1485603524]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="SettingsButton" type="Button" parent="." unique_id=2062088782]
 anchors_preset = -1
 anchor_left = 1.0
