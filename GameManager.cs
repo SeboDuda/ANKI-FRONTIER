@@ -15,6 +15,8 @@ public partial class GameManager : Node
 
 	public Dictionary<string, int> Resources { get; private set; } = new Dictionary<string, int>();
 
+	public int RocketAmmount = 0;
+
 	public event Action OnDataChanged;
 
 
@@ -59,5 +61,23 @@ public partial class GameManager : Node
 			return true;
 		}
 		return false;
+	}
+
+	public void AddRocket(int ammount)
+	{
+		RocketAmmount += ammount;
+		OnDataChanged?.Invoke();
+	}
+
+	public void SubtractRocket(int ammount)
+	{
+		if(RocketAmmount > 0)
+		{
+			RocketAmmount -= ammount;
+			OnDataChanged?.Invoke();
+		} else
+		{
+			return;
+		}
 	}
 }
