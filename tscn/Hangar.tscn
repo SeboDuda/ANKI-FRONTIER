@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://byyqk7i77brx" path="res://src/Hangar.cs" id="1_ulsel"]
 [ext_resource type="Theme" uid="uid://cij2g1ohliwhc" path="res://themes/general_theme.tres" id="2_b6bxa"]
+[ext_resource type="Resource" uid="uid://dlslt4wh4o2iu" path="res://resources/fly_mk1.tres" id="2_m8evp"]
+[ext_resource type="Resource" uid="uid://p2hrrmgyf8bx" path="res://resources/scout_01.tres" id="3_4hutu"]
 [ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="3_f6dym"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mqsch"]
@@ -11,7 +13,7 @@ content_margin_right = 18.0
 content_margin_bottom = 18.0
 texture = ExtResource("3_f6dym")
 
-[node name="Hangar" type="Control" unique_id=1261905278 node_paths=PackedStringArray("_backButton")]
+[node name="Hangar" type="Control" unique_id=1261905278 node_paths=PackedStringArray("_backButton", "_prevButton", "_nextButton", "_nameLabel", "_statsLabel", "_buildButton", "_rocketPreview")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +22,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ulsel")
 _backButton = NodePath("Button")
+_prevButton = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Previous")
+_nextButton = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Next")
+AvailableRockets = [ExtResource("2_m8evp"), ExtResource("3_4hutu")]
+_nameLabel = NodePath("PanelContainer/MarginContainer/VBoxContainer/InfoPanel/MarginContainer/VBoxContainer/Name")
+_statsLabel = NodePath("PanelContainer/MarginContainer/VBoxContainer/InfoPanel/MarginContainer/VBoxContainer/Stats")
+_buildButton = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/BuildRocket")
+_rocketPreview = NodePath("PanelContainer/MarginContainer/VBoxContainer/InfoPanel/MarginContainer/VBoxContainer/Preview")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=163585266]
 custom_minimum_size = Vector2(350, 330)
