@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://5skl4k3wp2m6"]
 
 [ext_resource type="Script" uid="uid://byyqk7i77brx" path="res://src/Hangar.cs" id="1_ulsel"]
+[ext_resource type="Theme" uid="uid://cij2g1ohliwhc" path="res://themes/general_theme.tres" id="2_b6bxa"]
+[ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="3_f6dym"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mqsch"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+texture = ExtResource("3_f6dym")
 
 [node name="Hangar" type="Control" unique_id=1261905278 node_paths=PackedStringArray("_backButton")]
 layout_mode = 3
@@ -12,6 +21,87 @@ grow_vertical = 2
 script = ExtResource("1_ulsel")
 _backButton = NodePath("Button")
 
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=163585266]
+custom_minimum_size = Vector2(350, 330)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -165.0
+offset_right = 175.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_b6bxa")
+theme_override_styles/panel = SubResource("StyleBoxTexture_mqsch")
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=173451963]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1333599481]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=31250286]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=502924038]
+layout_mode = 2
+
+[node name="Previous" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1311624879]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Prev"
+
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=674078415]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Next" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1360548910]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Next"
+
+[node name="InfoPanel" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1245202009]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/InfoPanel" unique_id=253906726]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/InfoPanel/MarginContainer" unique_id=522782425]
+layout_mode = 2
+
+[node name="Preview" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/InfoPanel/MarginContainer/VBoxContainer" unique_id=1184762528]
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/InfoPanel/MarginContainer/VBoxContainer" unique_id=982993584]
+layout_mode = 2
+
+[node name="Stats" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/InfoPanel/MarginContainer/VBoxContainer" unique_id=287623199]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=18460805]
+layout_mode = 2
+
+[node name="BuildRocket" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=487726943]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Build"
+
 [node name="Button" type="Button" parent="." unique_id=1822221003]
 layout_mode = 1
 anchors_preset = 3
@@ -19,8 +109,8 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -10.0
-offset_top = -10.0
+offset_left = -42.0
+offset_top = -26.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Back"

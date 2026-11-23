@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StarVehicleBlueprint" format=3 uid="uid://dlslt4wh4o2iu"]
+
+[ext_resource type="Script" uid="uid://bbubomxf3g1ax" path="res://src/StarVehicleBlueprint.cs" id="1_5xpcx"]
+
+[resource]
+script = ExtResource("1_5xpcx")
+RocketName = "Fly MKI"
+Cost = 100
+MaxDistance = 1
+MaxCargo = 5
+Description = "Your reliable starter rocket."
+metadata/_custom_type_script = "uid://bbubomxf3g1ax"

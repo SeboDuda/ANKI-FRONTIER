@@ -10,10 +10,8 @@ texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_58nsf"]
-
 [resource]
 Button/fonts/font = ExtResource("1_o06hx")
 Button/styles/normal = SubResource("StyleBoxTexture_af2ih")
 Label/fonts/font = ExtResource("1_o06hx")
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_58nsf")
+PanelContainer/styles/panel = null

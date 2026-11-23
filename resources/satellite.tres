@@ -1,7 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://c0x4vpcv7p3wa"]
-
-[ext_resource type="Script" uid="uid://byrla5gxopt0" path="res://src/SatelliteBlueprint.cs" id="1_i658s"]
-
-[resource]
-script = ExtResource("1_i658s")
-metadata/_custom_type_script = "uid://byrla5gxopt0"
