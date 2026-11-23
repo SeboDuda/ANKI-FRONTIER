@@ -42,7 +42,7 @@ public partial class CollisionCheck : Area2D
 			{
 				if (Name == "Hangar")
 				{
-					return;
+					GetTree().ChangeSceneToFile("res://tscn/Hangar.tscn");
 				}
 				
 				else if (Name == "MissionControl")

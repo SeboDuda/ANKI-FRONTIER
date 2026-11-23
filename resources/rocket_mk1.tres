@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="rocket_mk1" format=3 uid="uid://bqciy2waufg2w"]
+
+[ext_resource type="Script" uid="uid://buyrxl5qahd7" path="res://src/rocket_mk1.cs" id="1_68ne8"]
+
+[resource]
+script = ExtResource("1_68ne8")
+metadata/_custom_type_script = "uid://buyrxl5qahd7"

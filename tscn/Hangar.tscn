@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://5skl4k3wp2m6"]
+
+[ext_resource type="Script" uid="uid://byyqk7i77brx" path="res://src/Hangar.cs" id="1_ulsel"]
+
+[node name="Hangar" type="Control" unique_id=1261905278 node_paths=PackedStringArray("_backButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ulsel")
+_backButton = NodePath("Button")
+
+[node name="Button" type="Button" parent="." unique_id=1822221003]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Back"

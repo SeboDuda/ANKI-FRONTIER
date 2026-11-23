@@ -5,7 +5,7 @@ public partial class MissionControl : Control
 {
 
 	private string _selectedDestination = "";
-	private readonly string[] _destinationNames = {"Moon", "Mars", "Phobos", "Jupiter", "Callisto", "Station"};
+	private readonly string[] _destinationNames = {"Moon", "Mars", "Phobos", "Deimos", "Callisto", "Station"};
 
 	[Export] private GridContainer _destGrid;
 

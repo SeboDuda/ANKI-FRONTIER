@@ -87,6 +87,7 @@ layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
 icon = ExtResource("4_u6i1u")
+icon_alignment = 1
 
 [node name="Button2" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=650022977]
 custom_minimum_size = Vector2(24, 24)
@@ -107,18 +108,22 @@ custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
+icon = ExtResource("4_u6i1u")
+icon_alignment = 1
 
 [node name="Button5" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=1457104244]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
+icon = ExtResource("4_u6i1u")
 
 [node name="Button6" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=1676555231]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
+icon = ExtResource("4_u6i1u")
 
 [node name="SpacerMiddle" type="Control" parent="PanelContainer/MarginContainer/Columns" unique_id=884995249]
 layout_mode = 2
