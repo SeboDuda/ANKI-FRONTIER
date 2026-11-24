@@ -19,6 +19,9 @@ public partial class GameManager : Node
 
 	public event Action OnDataChanged;
 
+	public List<StarVehicleBlueprint> OwnedRockets { get; set; } = new List<StarVehicleBlueprint>();
+	public StarVehicleBlueprint SelectedRocket { get; private set; }
+
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -32,6 +35,63 @@ public partial class GameManager : Node
 		{
 			QueueFree(); //Deletes Autoload duplicates;
 		}
+	}
+
+	//Called when building a rocket
+	public bool BuildRocket(StarVehicleBlueprint blueprint)
+	{
+		if (blueprint == null) return false;
+
+		if (SpendCredits(blueprint.Cost))
+		{
+			OwnedRockets.Add(blueprint);
+			RocketAmmount = OwnedRockets.Count;
+
+			if (SelectedRocket == null) { SelectedRocket = blueprint; }
+
+			OnDataChanged?.Invoke();
+			return true;
+		}
+
+		return false;
+	}
+
+	//Sets which rocket to select in Mission Control
+	public void SelectRocket(StarVehicleBlueprint blueprint)
+	{
+		if (blueprint != null && OwnedRockets.Contains(blueprint))
+		{
+			SelectedRocket = blueprint;
+			OnDataChanged?.Invoke();
+		}
+	}
+
+	//Called when rocket finishes a mission
+	public void DiscardRocket(StarVehicleBlueprint blueprint)
+	{
+		if (blueprint == null) return;
+
+		if (OwnedRockets.Remove(blueprint))
+		{
+			RocketAmmount = OwnedRockets.Count;
+
+			if (SelectedRocket == blueprint)
+			{
+				SelectedRocket = OwnedRockets.Count > 0 ? OwnedRockets[0] : null;
+			}
+			
+			OnDataChanged?.Invoke();
+		}
+	}
+
+	public int GetOwnedCount(StarVehicleBlueprint blueprint)
+	{
+		int count = 0;
+		foreach (var vehicle in OwnedRockets)
+		{
+			if (vehicle == blueprint) count++;
+		}
+		return count;
 	}
 
 	public void SetLocation(string LocationName)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://g6ccqhfgkeon"]
 
 [ext_resource type="Script" uid="uid://cicl5whkoip8q" path="res://src/MissionControl.cs" id="1_af2ih"]
+[ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="2_xgv85"]
 [ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="4_u6i1u"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfc43"]
@@ -8,6 +9,7 @@ content_margin_left = 18.0
 content_margin_top = 18.0
 content_margin_right = 18.0
 content_margin_bottom = 18.0
+texture = ExtResource("2_xgv85")
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_u6i1u"]
 
