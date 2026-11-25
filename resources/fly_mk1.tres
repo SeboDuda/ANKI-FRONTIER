@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StarVehicleBlueprint" format=3 uid="uid://dlslt4wh4o2iu"]
 
+[ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="1_4we2w"]
 [ext_resource type="Script" uid="uid://bbubomxf3g1ax" path="res://src/StarVehicleBlueprint.cs" id="1_5xpcx"]
 
 [resource]
@@ -8,5 +9,6 @@ RocketName = "Fly MKI"
 Cost = 100
 MaxDistance = 1
 MaxCargo = 5
+RocketTexture = ExtResource("1_4we2w")
 Description = "Your reliable starter rocket."
 metadata/_custom_type_script = "uid://bbubomxf3g1ax"

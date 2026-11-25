@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StarVehicleBlueprint" format=3 uid="uid://p2hrrmgyf8bx"]
 
+[ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="1_m1a4v"]
 [ext_resource type="Script" uid="uid://bbubomxf3g1ax" path="res://src/StarVehicleBlueprint.cs" id="1_xv0t6"]
 
 [resource]
@@ -7,5 +8,6 @@ script = ExtResource("1_xv0t6")
 RocketName = "Scout-01"
 Cost = 50
 MaxDistance = 1
+RocketTexture = ExtResource("1_m1a4v")
 Description = "Your own satellite to start you on your new journey."
 metadata/_custom_type_script = "uid://bbubomxf3g1ax"

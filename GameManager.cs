@@ -9,9 +9,9 @@ public partial class GameManager : Node
 
 	public string CurrentLocationName {get; private set; } = "Earth";
 
-	public long Credits {get; private set; } = 10000;
+	public long Credits {get; private set; } = 500;
 
-	public long SciencePoints {get; private set; } = 0;
+	public long SciencePoints {get; private set; } = 10;
 
 	public Dictionary<string, int> Resources { get; private set; } = new Dictionary<string, int>();
 
