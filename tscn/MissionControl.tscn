@@ -13,7 +13,7 @@ texture = ExtResource("2_xgv85")
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_u6i1u"]
 
-[node name="MissionControl" type="Control" unique_id=150596890 node_paths=PackedStringArray("_destGrid", "_makeButton", "_launchButton", "_rocketCount")]
+[node name="MissionControl" type="Control" unique_id=150596890 node_paths=PackedStringArray("_destGrid")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,10 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_af2ih")
-_destGrid = NodePath("PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons")
-_makeButton = NodePath("PanelContainer/MarginContainer/Columns/Right/WholeOfRight/MakeLaunch/Make")
-_launchButton = NodePath("PanelContainer/MarginContainer/Columns/Right/WholeOfRight/MakeLaunch/Launch")
-_rocketCount = NodePath("PanelContainer/MarginContainer/Columns/Right/WholeOfRight/LabelForNow/RocketCount")
+_destGrid = NodePath("PanelContainer/MarginContainer/PlanetButtons")
 
 [node name="Background" type="TextureRect" parent="." unique_id=755428726]
 layout_mode = 1
@@ -61,27 +58,13 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Columns" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1047456054]
+[node name="PlanetButtons" type="GridContainer" parent="PanelContainer/MarginContainer" unique_id=560301826]
 layout_mode = 2
-
-[node name="Left" type="HBoxContainer" parent="PanelContainer/MarginContainer/Columns" unique_id=1472710558]
-layout_mode = 2
-size_flags_horizontal = 2
-
-[node name="VBoxDest" type="VBoxContainer" parent="PanelContainer/MarginContainer/Columns/Left" unique_id=1828018305]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest" unique_id=1293175093]
-custom_minimum_size = Vector2(0, 22)
-layout_mode = 2
-
-[node name="PlanetButtons" type="GridContainer" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest" unique_id=560301826]
-layout_mode = 2
-theme_override_constants/h_separation = 25
+theme_override_constants/h_separation = 30
 theme_override_constants/v_separation = 15
 columns = 3
 
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=81468367]
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/PlanetButtons" unique_id=81468367]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
@@ -89,21 +72,21 @@ button_group = SubResource("ButtonGroup_u6i1u")
 icon = ExtResource("4_u6i1u")
 icon_alignment = 1
 
-[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=650022977]
+[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/PlanetButtons" unique_id=650022977]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
 icon = ExtResource("4_u6i1u")
 
-[node name="Button3" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=1974311363]
+[node name="Button3" type="Button" parent="PanelContainer/MarginContainer/PlanetButtons" unique_id=1974311363]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
 icon = ExtResource("4_u6i1u")
 
-[node name="Button4" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=1660738891]
+[node name="Button4" type="Button" parent="PanelContainer/MarginContainer/PlanetButtons" unique_id=1660738891]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
@@ -111,59 +94,19 @@ button_group = SubResource("ButtonGroup_u6i1u")
 icon = ExtResource("4_u6i1u")
 icon_alignment = 1
 
-[node name="Button5" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=1457104244]
+[node name="Button5" type="Button" parent="PanelContainer/MarginContainer/PlanetButtons" unique_id=1457104244]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
 icon = ExtResource("4_u6i1u")
 
-[node name="Button6" type="Button" parent="PanelContainer/MarginContainer/Columns/Left/VBoxDest/PlanetButtons" unique_id=1676555231]
+[node name="Button6" type="Button" parent="PanelContainer/MarginContainer/PlanetButtons" unique_id=1676555231]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_u6i1u")
 icon = ExtResource("4_u6i1u")
-
-[node name="SpacerMiddle" type="Control" parent="PanelContainer/MarginContainer/Columns" unique_id=884995249]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Right" type="HBoxContainer" parent="PanelContainer/MarginContainer/Columns" unique_id=1143778385]
-layout_mode = 2
-size_flags_horizontal = 10
-
-[node name="WholeOfRight" type="VBoxContainer" parent="PanelContainer/MarginContainer/Columns/Right" unique_id=475845546]
-layout_mode = 2
-theme_override_constants/separation = 30
-
-[node name="LabelForNow" type="VBoxContainer" parent="PanelContainer/MarginContainer/Columns/Right/WholeOfRight" unique_id=1616690366]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="RocketCount" type="Label" parent="PanelContainer/MarginContainer/Columns/Right/WholeOfRight/LabelForNow" unique_id=2100412423]
-custom_minimum_size = Vector2(1, 1)
-layout_mode = 2
-size_flags_vertical = 6
-text = "You have 0 rockets."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="MakeLaunch" type="VBoxContainer" parent="PanelContainer/MarginContainer/Columns/Right/WholeOfRight" unique_id=1516073016]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Make" type="Button" parent="PanelContainer/MarginContainer/Columns/Right/WholeOfRight/MakeLaunch" unique_id=1010637830]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Make rocket"
-
-[node name="Launch" type="Button" parent="PanelContainer/MarginContainer/Columns/Right/WholeOfRight/MakeLaunch" unique_id=945399829]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Launch rocket"
 
 [node name="Back" type="Button" parent="." unique_id=1590483588]
 unique_name_in_owner = true

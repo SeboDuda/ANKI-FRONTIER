@@ -9,10 +9,6 @@ public partial class MissionControl : Control
 
 	[Export] private GridContainer _destGrid;
 
-	[Export] private Button _makeButton;
-	[Export] private Button _launchButton; 
-
-	[Export] public Label _rocketCount;
 	private Button _backButton;
 
 	private int RocketInt = 1;
@@ -24,11 +20,6 @@ public partial class MissionControl : Control
 		_backButton = GetNodeOrNull<Button>("%Back");
 
 		_backButton.Pressed += OnBackPressed;
-
-		_launchButton.Disabled = true;
-		_launchButton.Pressed += OnLaunchPressed;
-
-		_makeButton.Pressed += OnMakePressed;
 
 		var _gridButtons = _destGrid.GetChildren();
 		for(int i = 0; i < _gridButtons.Count; i++)
@@ -44,8 +35,6 @@ public partial class MissionControl : Control
     public override void _ExitTree()
     {
         _backButton.Pressed -= OnBackPressed;
-		_launchButton.Pressed -= OnLaunchPressed;
-		_makeButton.Pressed -= OnMakePressed;
     }
 
 	private void OnBackPressed()
@@ -58,31 +47,6 @@ public partial class MissionControl : Control
 		if (isPressed)
 		{
 			_selectedDestination = selectedName;
-			_launchButton.Disabled = false;
-		}
-	}
-	
-	private void OnLaunchPressed()
-	{
-		if (!string.IsNullOrEmpty(_selectedDestination))
-		{
-			GameManager.Instance.SubtractRocket(RocketInt);
-			if(_rocketCount != null)
-			{
-				_rocketCount.Text = $"You have {GameManager.Instance.RocketAmmount} rockets.";
-			}
-			
-			_launchButton.Disabled = true;
-		}
-	}
-
-	private void OnMakePressed()
-	{
-		GameManager.Instance.AddRocket(RocketInt);
-
-		if(_rocketCount != null)
-		{
-			_rocketCount.Text = $"You have {GameManager.Instance.RocketAmmount} rockets.";
 		}
 	}
 }

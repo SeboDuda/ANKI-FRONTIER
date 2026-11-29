@@ -9,6 +9,7 @@ RocketName = "Fly MKI"
 Cost = 100
 MaxDistance = 1
 MaxCargo = 5
+MaxCrew = 2
 RocketTexture = ExtResource("1_4we2w")
 Description = "Your reliable starter rocket."
 metadata/_custom_type_script = "uid://bbubomxf3g1ax"

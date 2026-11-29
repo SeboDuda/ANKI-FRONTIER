@@ -26,6 +26,8 @@ public partial class Hangar : Control
 		_buildButton.Pressed += OnBuildPressed;
 		_missionControlButton.Pressed += OnMissionControlPressed;
 
+		_missionControlButton.Disabled = true;
+
 		//Listen for OnDataChanged?.Invoke(); and update display if true
 		if (GameManager.Instance != null)
 		{
@@ -85,7 +87,10 @@ public partial class Hangar : Control
 		StarVehicleBlueprint vehicle = AvailableRockets[_currentRocketIndex];
 		int ownedCount = GameManager.Instance?.GetOwnedCount(vehicle) ?? 0;
 
-		_missionControlButton.Visible = ownedCount > 0;
+		if (ownedCount > 0)
+		{
+			_missionControlButton.Disabled = false;
+		}
 
 		_rocketPreview.Texture = vehicle.RocketTexture;
 		_nameLabel.Text = $"{vehicle.RocketName} (Owned: {ownedCount})";
@@ -95,11 +100,11 @@ public partial class Hangar : Control
 
 		if (GameManager.Instance != null)
 		{
-			_creditsLabel.Text = $"Credits: {GameManager.Instance.Credits}";
+			_creditsLabel.Text = $"Credits: ${GameManager.Instance.Credits}";
 
 			bool canAfford = GameManager.Instance.Credits >= vehicle.Cost;
 			_buildButton.Disabled = !canAfford;
-			_buildButton.Text = canAfford ? $"Build" : $"Not Enough Credits";
+			_buildButton.Text = $"Build"; 
 		}
 	}
 
