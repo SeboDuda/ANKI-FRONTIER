@@ -69,7 +69,7 @@ layout_mode = 2
 [node name="Previous" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1311624879]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Prev"
+text = "Previous"
 
 [node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=674078415]
 layout_mode = 2

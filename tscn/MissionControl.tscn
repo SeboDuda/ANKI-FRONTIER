@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://g6ccqhfgkeon"]
 
 [ext_resource type="Script" uid="uid://cicl5whkoip8q" path="res://src/MissionControl.cs" id="1_af2ih"]
+[ext_resource type="Resource" uid="uid://dlslt4wh4o2iu" path="res://resources/fly_mk1.tres" id="2_6fsja"]
 [ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="2_xgv85"]
+[ext_resource type="Resource" uid="uid://p2hrrmgyf8bx" path="res://resources/scout_01.tres" id="3_iadnl"]
 [ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="4_u6i1u"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfc43"]
@@ -13,7 +15,7 @@ texture = ExtResource("2_xgv85")
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_u6i1u"]
 
-[node name="MissionControl" type="Control" unique_id=150596890 node_paths=PackedStringArray("_destGrid")]
+[node name="MissionControl" type="Control" unique_id=150596890 node_paths=PackedStringArray("_destGrid", "_nameLabel", "_descLabel", "_destLabel", "_nextButton", "_prevButton", "_launchButton", "_pickButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +24,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_af2ih")
 _destGrid = NodePath("PanelContainer/MarginContainer/WholeScreen/PlanetButtons")
+AvailableRockets = [ExtResource("2_6fsja"), ExtResource("3_iadnl")]
+_nameLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox/NameLabel")
+_descLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox/DescLabel")
+_destLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/HBoxContainer/DestLabel")
+_nextButton = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/HBoxContainer/NextButton")
+_prevButton = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/HBoxContainer/PrevButton")
+_launchButton = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/LaunchButton")
+_pickButton = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/HBoxContainer/PickDestButton")
 
 [node name="Background" type="TextureRect" parent="." unique_id=755428726]
 layout_mode = 1
@@ -65,6 +75,24 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox" unique_id=208358430]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="PrevButton" type="Button" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/HBoxContainer" unique_id=1341637875]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Previous"
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/HBoxContainer" unique_id=1703255595]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextButton" type="Button" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/HBoxContainer" unique_id=802323884]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Next"
+
 [node name="InfoHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox" unique_id=296966534]
 layout_mode = 2
 size_flags_vertical = 3
@@ -72,28 +100,41 @@ size_flags_vertical = 3
 [node name="LabelsVBox" type="VBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox" unique_id=463060295]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 20
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox" unique_id=328576904]
+[node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox" unique_id=328576904]
+custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 text = "Label"
+autowrap_mode = 3
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox" unique_id=945293287]
+[node name="DescLabel" type="Label" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox" unique_id=945293287]
+custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 text = "Label"
+autowrap_mode = 3
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox" unique_id=1937571497]
+[node name="RocketPreview" type="TextureRect" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox" unique_id=1937571497]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox" unique_id=737217171]
+[node name="LaunchVBox" type="VBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox" unique_id=737217171]
 layout_mode = 2
 size_flags_vertical = 10
 
-[node name="PickDestButton" type="Button" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/VBoxContainer" unique_id=1975555675]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox" unique_id=1714564560]
 layout_mode = 2
+
+[node name="PickDestButton" type="Button" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/HBoxContainer" unique_id=1975555675]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Pick destination"
 
-[node name="LaunchButton" type="Button" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/VBoxContainer" unique_id=1225767636]
+[node name="DestLabel" type="Label" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/HBoxContainer" unique_id=1411972553]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LaunchButton" type="Button" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox" unique_id=1225767636]
 layout_mode = 2
 text = "Launch"
 
