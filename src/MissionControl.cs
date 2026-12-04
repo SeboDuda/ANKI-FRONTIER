@@ -9,6 +9,7 @@ public partial class MissionControl : Control
 
 	[Export] private GridContainer _destGrid;
 	[Export] public StarVehicleBlueprint[] AvailableRockets { get; set; } = [];
+	[Export] private TextureRect _rocketTexture;
 
 	[Export] private Label _nameLabel;
 	[Export] private Label _descLabel;
@@ -101,7 +102,12 @@ public partial class MissionControl : Control
 
 		_destLabel.Text = $"Fly to: {_selectedDestination}";
 
+		StarVehicleBlueprint vehicle = AvailableRockets[currentRocketIndex];
+		int ownedCount = GameManager.Instance?.GetOwnedCount(vehicle) ?? 0;
 
+		_rocketTexture.Texture = vehicle.RocketTexture;
+		_nameLabel.Text = vehicle.RocketName;
+		_descLabel.Text = $"Hello";
 		
 	}
 
