@@ -112,7 +112,7 @@ public partial class Hangar : Control
 	{
 		if (AvailableRockets.Length == 0 || GameManager.Instance == null) return;
 
-		StarVehicleBlueprint chosenRocket = AvailableRockets[_currentRocketIndex];
+		StarVehicleBlueprint chosenRocket = (StarVehicleBlueprint)AvailableRockets[_currentRocketIndex].Duplicate();
 		GameManager.Instance.BuildRocket(chosenRocket);
 	}
 }

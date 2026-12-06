@@ -60,9 +60,12 @@ public partial class GameManager : Node
 	//Sets which rocket to select in Mission Control
 	public void SelectRocket(StarVehicleBlueprint blueprint)
 	{
-		if (blueprint != null && OwnedRockets.Contains(blueprint))
+		if (blueprint == null) return;
+
+		var clone = OwnedRockets.FirstOrDefault(r => r.RocketName == blueprint.RocketName);
+		if (clone != null)
 		{
-			SelectedRocket = blueprint;
+			SelectedRocket = clone;
 			OnDataChanged?.Invoke();
 		}
 	}
@@ -87,10 +90,12 @@ public partial class GameManager : Node
 
 	public int GetOwnedCount(StarVehicleBlueprint blueprint)
 	{
+		if (blueprint == null) return 0;
+
 		int count = 0;
 		foreach (var vehicle in OwnedRockets)
 		{
-			if (vehicle == blueprint) count++;
+			if (vehicle.RocketName == blueprint.RocketName) count++;
 		}
 		return count;
 	}

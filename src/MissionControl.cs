@@ -76,7 +76,14 @@ public partial class MissionControl : Control
 	//transfers rocket into new scene, has to change state, check for astronaut (at least 1),
 	private void OnLaunchPressed()
 	{
-		// launch rocket and change to earth scene for the animation
+		if (AvailableRockets.Count == 0 || _selectedPlanet == null) return;
+
+		StarVehicleBlueprint vehicle = AvailableRockets[currentRocketIndex];
+
+		if (vehicle.CurrentLocation != null || vehicle.MaxDistance < _selectedPlanet.PlanetDistance) return;
+
+		vehicle.CurrentLocation = _selectedPlanet;
+		GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
 	}
 	
 	//switches to a scene where you pick a destination
@@ -116,7 +123,6 @@ public partial class MissionControl : Control
 		currentRocketIndex = Mathf.Clamp(currentRocketIndex, 0, AvailableRockets.Count - 1);
 
 		StarVehicleBlueprint vehicle = AvailableRockets[currentRocketIndex];
-		int ownedCount = GameManager.Instance?.GetOwnedCount(vehicle) ?? 0;
 
 		//if vehicle on earth => current location becomes null which wont load anything. therefore i want it to load earth texture because its still on earth
 		if (vehicle.CurrentLocation == null) 
@@ -127,6 +133,7 @@ public partial class MissionControl : Control
 		{
 			_planetTexture.Texture = vehicle.CurrentLocation.PlanetPreview;
 			_locationLabel.Text = $"Location: {vehicle.CurrentLocation.PlanetName}";
+			_launchButton.Disabled = true;
 		}
 
 		_nameLabel.Text = vehicle.RocketName;
@@ -139,9 +146,12 @@ public partial class MissionControl : Control
 		}
 		else
 		{
+			bool isOnEarth = vehicle.CurrentLocation == null;
+			bool willReach = vehicle.MaxDistance >= _selectedPlanet.PlanetDistance;
 			_destinationLabel.Text = $"Fly to: {_selectedPlanet.PlanetName}";
 			_descriptionLabel.Text = $"Rockets maximum range: {vehicle.MaxDistance} AU.\n\nHolding 0 out of {vehicle.MaxCrew} people.";
-			_launchButton.Disabled = false;
+			
+			_launchButton.Disabled = !(isOnEarth && willReach);
 		}
 	}
 
