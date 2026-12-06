@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://b2ibdoiva2bub"]
+
+[ext_resource type="Script" uid="uid://bdyn1cawxuvgs" path="res://src/PlanetData.cs" id="1_75xnp"]
+
+[resource]
+script = ExtResource("1_75xnp")
+PlanetName = "Phobos"
+PlanetDistance = 2
+metadata/_custom_type_script = "uid://bdyn1cawxuvgs"

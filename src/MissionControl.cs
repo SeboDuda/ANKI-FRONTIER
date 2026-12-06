@@ -1,28 +1,31 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class MissionControl : Control
 {
-
-	private string _selectedDestination = "";
-	private readonly string[] _destinationNames = {"Moon", "Mars", "Phobos", "Deimos", "Callisto", "Station"};
-
 	[Export] private GridContainer _destGrid;
-	[Export] public StarVehicleBlueprint[] AvailableRockets { get; set; } = [];
-	[Export] private TextureRect _rocketTexture;
+	public List<StarVehicleBlueprint> AvailableRockets => GameManager.Instance?.OwnedRockets ?? new();
+	[Export] public PlanetData[] Planets {get; set; } = [];
+	private PlanetData _selectedPlanet = null;
+
+	
+	[Export] private TextureRect _planetTexture;
+
 
 	[Export] private Label _nameLabel;
-	[Export] private Label _descLabel;
-	[Export] private Label _destLabel;
+	[Export] private Label _descriptionLabel;
+	[Export] private Label _destinationLabel;
+	[Export] private Label _locationLabel;
+
 
 	[Export] private Button _nextButton;
 	[Export] private Button _prevButton;
 	[Export] private Button _launchButton;
 	[Export] private Button _pickButton;
+	private Button _backButton;
 
 	private int currentRocketIndex = 0;
-
-	private Button _backButton;
 
 
 	// subscribes to functions, gets info about the grid buttons
@@ -45,12 +48,14 @@ public partial class MissionControl : Control
 		var _gridButtons = _destGrid.GetChildren();
 		for(int i = 0; i < _gridButtons.Count; i++)
 		{
-			if (_gridButtons[i] is Button btn && i < _destinationNames.Length)
+			if (_gridButtons[i] is Button btn && i < Planets.Length)
 			{
-				string selectedName = _destinationNames[i];
-				btn.Toggled += (bool isPressed) => OnDestinationToggled(isPressed, selectedName);
+				PlanetData selectedPlanet = Planets[i];
+				btn.Toggled += (bool isPressed) => OnDestinationToggled(isPressed, selectedPlanet);
 			}
 		}
+
+		UpdateDisplay();
 	}
 
 	//unsubscribes from not longer important functions when exiting scene
@@ -68,7 +73,7 @@ public partial class MissionControl : Control
 		}
     }
 
-	//launches rocket
+	//transfers rocket into new scene, has to change state, check for astronaut (at least 1),
 	private void OnLaunchPressed()
 	{
 		// launch rocket and change to earth scene for the animation
@@ -83,32 +88,61 @@ public partial class MissionControl : Control
 	//cycles rocket previews
 	private void OnNextPressed()
 	{
-		if (AvailableRockets.Length == 0) return;
-		currentRocketIndex = Mathf.Wrap(currentRocketIndex + 1, 0, AvailableRockets.Length);
+		if (AvailableRockets.Count == 0) return;
+		currentRocketIndex = Mathf.Wrap(currentRocketIndex + 1, 0, AvailableRockets.Count);
 		UpdateDisplay();
 	}
 
 	private void OnPrevPressed()
 	{
-		if (AvailableRockets.Length == 0) return;
-		currentRocketIndex = Mathf.Wrap(currentRocketIndex - 1, 0, AvailableRockets.Length);
+		if (AvailableRockets.Count == 0) return;
+		currentRocketIndex = Mathf.Wrap(currentRocketIndex - 1, 0, AvailableRockets.Count);
 		UpdateDisplay();
 	}
 
 	//updates any dynamic variables on screen like destination, rockets etc...
 	private void UpdateDisplay()
 	{
-		if (AvailableRockets.Length == 0) return;
+		if (AvailableRockets.Count == 0)
+		{
+			_destinationLabel.Text = _selectedPlanet == null ? "Fly to: No Planet Selected" : $"Fly to: {_selectedPlanet.PlanetName}";
+			_planetTexture.Texture = null;
+			_nameLabel.Text = "No rockets bought!";
+			_descriptionLabel.Text = "Build a rocket first, then come back!";
+			_launchButton.Disabled = true;
+			return;
+		}
 
-		_destLabel.Text = $"Fly to: {_selectedDestination}";
+		currentRocketIndex = Mathf.Clamp(currentRocketIndex, 0, AvailableRockets.Count - 1);
 
 		StarVehicleBlueprint vehicle = AvailableRockets[currentRocketIndex];
 		int ownedCount = GameManager.Instance?.GetOwnedCount(vehicle) ?? 0;
 
-		_rocketTexture.Texture = vehicle.RocketTexture;
+		//if vehicle on earth => current location becomes null which wont load anything. therefore i want it to load earth texture because its still on earth
+		if (vehicle.CurrentLocation == null) 
+		{
+			_planetTexture.Texture = GD.Load<Texture2D>("res://sprites/Earth 16x16.png");
+			_locationLabel.Text = "Location: Earth";
+		} else
+		{
+			_planetTexture.Texture = vehicle.CurrentLocation.PlanetPreview;
+			_locationLabel.Text = $"Location: {vehicle.CurrentLocation.PlanetName}";
+		}
+
 		_nameLabel.Text = vehicle.RocketName;
-		_descLabel.Text = $"Hello";
-		
+
+		if (_selectedPlanet == null)
+		{
+			_destinationLabel.Text = "Fly to: No Planet Selected";
+			_descriptionLabel.Text = $"Rockets maximum range: {vehicle.MaxDistance}.";
+			_launchButton.Disabled = true;
+		}
+		else
+		{
+			_destinationLabel.Text = $"Fly to: {_selectedPlanet.PlanetName}";
+			_descriptionLabel.Text = $"Rockets maximum range: {vehicle.MaxDistance} AU.\n\nHolding 0 out of {vehicle.MaxCrew} people.";
+			_launchButton.Disabled = false;
+		}
 	}
 
 	//exits out of the screen back to earth
@@ -118,11 +152,15 @@ public partial class MissionControl : Control
 	}
 
 	//selecting the grid buttons on the bottom
-	private void OnDestinationToggled(bool isPressed, string selectedName)
+	private void OnDestinationToggled(bool isPressed, PlanetData planet)
 	{
 		if (isPressed)
 		{
-			_selectedDestination = selectedName;
+			_selectedPlanet = planet;
+		} else if (_selectedPlanet == planet)
+		{
+			_selectedPlanet = null;
 		}
+		UpdateDisplay();
 	}
 }

@@ -1,21 +1,25 @@
 [gd_scene format=3 uid="uid://g6ccqhfgkeon"]
 
 [ext_resource type="Script" uid="uid://cicl5whkoip8q" path="res://src/MissionControl.cs" id="1_af2ih"]
-[ext_resource type="Resource" uid="uid://dlslt4wh4o2iu" path="res://resources/fly_mk1.tres" id="2_6fsja"]
 [ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="2_xgv85"]
-[ext_resource type="Resource" uid="uid://p2hrrmgyf8bx" path="res://resources/scout_01.tres" id="3_iadnl"]
+[ext_resource type="Resource" uid="uid://f4no3py0xyaj" path="res://resources/moon.tres" id="4_6450s"]
+[ext_resource type="Resource" uid="uid://b2ibdoiva2bub" path="res://resources/phobos.tres" id="4_t51qj"]
 [ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="4_u6i1u"]
+[ext_resource type="Resource" uid="uid://ba6vyso8wvmc" path="res://resources/mars.tres" id="5_t3y0g"]
+[ext_resource type="Resource" uid="uid://tgob4yqng3my" path="res://resources/deimos.tres" id="5_vtnfn"]
+[ext_resource type="Resource" uid="uid://dwoujmq25wla3" path="res://resources/jupiter.tres" id="6_6sd4l"]
+[ext_resource type="Resource" uid="uid://cj1p1s12aghrx" path="res://resources/callisto.tres" id="7_0p5s7"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfc43"]
-content_margin_left = 18.0
-content_margin_top = 18.0
-content_margin_right = 18.0
-content_margin_bottom = 18.0
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
 texture = ExtResource("2_xgv85")
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_u6i1u"]
 
-[node name="MissionControl" type="Control" unique_id=150596890 node_paths=PackedStringArray("_destGrid", "_nameLabel", "_descLabel", "_destLabel", "_nextButton", "_prevButton", "_launchButton", "_pickButton")]
+[node name="MissionControl" type="Control" unique_id=150596890 node_paths=PackedStringArray("_destGrid", "_planetTexture", "_nameLabel", "_descriptionLabel", "_destinationLabel", "_locationLabel", "_nextButton", "_prevButton", "_launchButton", "_pickButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,10 +28,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_af2ih")
 _destGrid = NodePath("PanelContainer/MarginContainer/WholeScreen/PlanetButtons")
-AvailableRockets = [ExtResource("2_6fsja"), ExtResource("3_iadnl")]
+Planets = [ExtResource("4_6450s"), ExtResource("5_t3y0g"), ExtResource("4_t51qj"), ExtResource("5_vtnfn"), ExtResource("6_6sd4l"), ExtResource("7_0p5s7")]
+_planetTexture = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/VBoxContainer/PlanetPreview")
 _nameLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox/NameLabel")
-_descLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox/DescLabel")
-_destLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/HBoxContainer/DestLabel")
+_descriptionLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/LabelsVBox/DescLabel")
+_destinationLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/HBoxContainer/DestLabel")
+_locationLabel = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/VBoxContainer/LocationLabel")
 _nextButton = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/HBoxContainer/NextButton")
 _prevButton = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/HBoxContainer/PrevButton")
 _launchButton = NodePath("PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox/LaunchButton")
@@ -114,13 +120,22 @@ layout_mode = 2
 text = "Label"
 autowrap_mode = 3
 
-[node name="RocketPreview" type="TextureRect" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox" unique_id=1937571497]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox" unique_id=979992543]
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="LocationLabel" type="Label" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/VBoxContainer" unique_id=1905082021]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="PlanetPreview" type="TextureRect" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/InfoHBox/VBoxContainer" unique_id=1937571497]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch_mode = 5
+
 [node name="LaunchVBox" type="VBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox" unique_id=737217171]
 layout_mode = 2
-size_flags_vertical = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/WholeScreen/InfoVBox/LaunchVBox" unique_id=1714564560]
 layout_mode = 2

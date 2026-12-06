@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://dwoujmq25wla3"]
+
+[ext_resource type="Script" uid="uid://bdyn1cawxuvgs" path="res://src/PlanetData.cs" id="1_ibi1t"]
+
+[resource]
+script = ExtResource("1_ibi1t")
+PlanetName = "Jupiter (Station)"
+PlanetDistance = 10
+metadata/_custom_type_script = "uid://bdyn1cawxuvgs"

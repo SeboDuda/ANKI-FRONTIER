@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://f4no3py0xyaj"]
+
+[ext_resource type="Script" uid="uid://bdyn1cawxuvgs" path="res://src/PlanetData.cs" id="1_g7rnc"]
+[ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="1_xxga0"]
+
+[resource]
+script = ExtResource("1_g7rnc")
+PlanetName = "Moon"
+PlanetDistance = 1
+PlanetPreview = ExtResource("1_xxga0")
+metadata/_custom_type_script = "uid://bdyn1cawxuvgs"

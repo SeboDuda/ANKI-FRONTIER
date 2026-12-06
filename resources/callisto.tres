@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://cj1p1s12aghrx"]
+
+[ext_resource type="Script" uid="uid://bdyn1cawxuvgs" path="res://src/PlanetData.cs" id="1_s2260"]
+
+[resource]
+script = ExtResource("1_s2260")
+PlanetName = "Callisto"
+PlanetDistance = 10
+metadata/_custom_type_script = "uid://bdyn1cawxuvgs"
