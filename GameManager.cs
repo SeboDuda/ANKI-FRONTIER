@@ -22,6 +22,8 @@ public partial class GameManager : Node
 
 	public List<StarVehicleBlueprint> OwnedRockets { get; set; } = new List<StarVehicleBlueprint>();
 	public StarVehicleBlueprint SelectedRocket { get; private set; }
+	public PlanetData ActivePlanet { get; set; }
+	public int CurrentPlanetIndex { get; set; } = 0;
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -98,6 +100,18 @@ public partial class GameManager : Node
 			if (vehicle.RocketName == blueprint.RocketName) count++;
 		}
 		return count;
+	}
+
+	public void CyclePlanets(int direction)
+	{
+		if (OwnedRockets.Count == 0)
+		{
+			CurrentPlanetIndex = 0;
+			return;
+		}
+
+		CurrentPlanetIndex = Mathf.Wrap(CurrentPlanetIndex + direction, 0, OwnedRockets.Count);
+		OnDataChanged?.Invoke();
 	}
 
 	public void SetLocation(string LocationName)

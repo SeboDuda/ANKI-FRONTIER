@@ -10,6 +10,9 @@ public partial class HudScript : CanvasLayer
 
 	[Export] private Button _settingsButton;
 	[Export] private SettingsMenu _settingsMenu;
+	[Export] private Button cycleForwards;
+	[Export] private Button cycleBackwards;
+	[Export] private Button houseButton;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -20,6 +23,9 @@ public partial class HudScript : CanvasLayer
 		_scienceLabel = GetNodeOrNull<Label>("%SciencePoints");
 
 		_settingsButton.Pressed += OnSettingsButtonPressed;
+		houseButton.Pressed += OnHousePressed;
+		cycleForwards.Pressed += OnForwardPressed;
+		cycleBackwards.Pressed += OnBackwardPressed;
 
 		if (GameManager.Instance != null)
 		{
@@ -37,6 +43,11 @@ public partial class HudScript : CanvasLayer
 	{
 		_settingsMenu.Open();
 	}
+	
+	private void OnHousePressed()
+	{
+		GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
+	}
 
 	private void InitializeHUD()
 	{
@@ -53,6 +64,11 @@ public partial class HudScript : CanvasLayer
 		{
 			GameManager.Instance.OnDataChanged -= UpdateUI;
 		}
+
+		_settingsButton.Pressed -= OnSettingsButtonPressed;
+		houseButton.Pressed -= OnHousePressed;
+		cycleForwards.Pressed -= OnForwardPressed;
+		cycleBackwards.Pressed -= OnBackwardPressed;
     }
 
 	private void UpdateUI()
@@ -75,6 +91,37 @@ public partial class HudScript : CanvasLayer
 		if (_scienceLabel != null)
 		{
 			_scienceLabel.Text = $"Science Points: {GameManager.Instance.SciencePoints:N0}";
+		}
+	}
+
+	private void OnForwardPressed()
+	{
+		if (GameManager.Instance == null) return;
+		GameManager.Instance.CyclePlanets(1);
+		SwitchToPlanet();
+	}
+
+	private void OnBackwardPressed()
+	{
+		if (GameManager.Instance == null) return;
+
+		GameManager.Instance.CyclePlanets(-1);
+		SwitchToPlanet();
+	}
+
+	private void SwitchToPlanet()
+	{
+		var manager = GameManager.Instance;
+		if (manager.OwnedRockets.Count == 0) return;
+
+		StarVehicleBlueprint viewedRocket = manager.OwnedRockets[manager.CurrentPlanetIndex];
+		
+		if (viewedRocket.CurrentLocation == null)
+		{
+			GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
+		} else
+		{
+			GetTree().ChangeSceneToFile("res://tscn/PlanetScene.tscn");
 		}
 	}
 
