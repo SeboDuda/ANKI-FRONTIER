@@ -1,15 +1,41 @@
 [gd_scene format=3 uid="uid://ceol571qhshig"]
 
 [ext_resource type="Texture2D" uid="uid://cugo13ibdbl5e" path="res://sprites/MoonSurface_prototype.png" id="1_qem8x"]
-[ext_resource type="PackedScene" uid="uid://v4wt2tweu2gk" path="res://tscn/CameraScene.tscn" id="2_gdh2y"]
+[ext_resource type="Script" uid="uid://bbslso66f4xdj" path="res://src/ColorRect_ShaderScript.cs" id="2_jb64o"]
 [ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="2_n8d3q"]
+[ext_resource type="Shader" uid="uid://dw15pamojvblg" path="res://shaders/StarMap.gdshader" id="4_bh4n8"]
+[ext_resource type="Script" uid="uid://dxwkjqa1irpw4" path="res://src/CameraScript.cs" id="4_jb64o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gdh2y"]
+shader = ExtResource("4_bh4n8")
+shader_parameter/bg_color = Color(0, 0, 0, 1)
+shader_parameter/star_color = Color(1, 1, 1, 1)
+shader_parameter/grid_size = 32.0
+shader_parameter/star_density = 0.34
+shader_parameter/twinkle_speed = 1.0
+shader_parameter/camera_offset = Vector2(0, 0)
 
 [node name="Planet" type="Node2D" unique_id=436834885]
+
+[node name="BackgroundStars" type="CanvasLayer" parent="." unique_id=1181497241]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="BackgroundStars" unique_id=1422306017 node_paths=PackedStringArray("Camera")]
+material = SubResource("ShaderMaterial_gdh2y")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("2_jb64o")
+Camera = NodePath("../../Camera")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=333556429]
 position = Vector2(0, 120)
 texture = ExtResource("1_qem8x")
 
-[node name="CameraScene" parent="." unique_id=1867770069 instance=ExtResource("2_gdh2y")]
+[node name="Camera" type="Camera2D" parent="." unique_id=791807394]
+script = ExtResource("4_jb64o")
 
 [node name="HUD" parent="." unique_id=1152822201 instance=ExtResource("2_n8d3q")]

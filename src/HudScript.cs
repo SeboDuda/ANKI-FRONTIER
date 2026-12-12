@@ -8,6 +8,10 @@ public partial class HudScript : CanvasLayer
 	private Label _creditsLabel;
 	private Label _scienceLabel;
 
+	private Control topPanel;
+	private Control downContainer;
+	private Control bottomBar;
+
 	[Export] private Button _settingsButton;
 	[Export] private SettingsMenu _settingsMenu;
 	[Export] private Button cycleForwards;
@@ -21,11 +25,16 @@ public partial class HudScript : CanvasLayer
 		_locationLabel = GetNodeOrNull<Label>("%Location");
 		_creditsLabel = GetNodeOrNull<Label>("%Credits");
 		_scienceLabel = GetNodeOrNull<Label>("%SciencePoints");
+		topPanel = GetNode<Control>("PanelContainer");
+		downContainer = GetNode<Control>("DownContainer");
+		bottomBar = GetNode<Control>("MarginContainer");
 
 		_settingsButton.Pressed += OnSettingsButtonPressed;
 		houseButton.Pressed += OnHousePressed;
 		cycleForwards.Pressed += OnForwardPressed;
 		cycleBackwards.Pressed += OnBackwardPressed;
+
+		_settingsMenu.OnMenuClosed += OnSettingsClosed;
 
 		if (GameManager.Instance != null)
 		{
@@ -39,9 +48,29 @@ public partial class HudScript : CanvasLayer
 
 	}
 
+	public override void _ExitTree()
+    {
+        if (GameManager.Instance != null)
+		{
+			GameManager.Instance.OnDataChanged -= UpdateUI;
+		}
+
+		_settingsButton.Pressed -= OnSettingsButtonPressed;
+		houseButton.Pressed -= OnHousePressed;
+		cycleForwards.Pressed -= OnForwardPressed;
+		cycleBackwards.Pressed -= OnBackwardPressed;
+		_settingsMenu.OnMenuClosed -= OnSettingsClosed;
+    }
+
 	private void OnSettingsButtonPressed()
 	{
+		SetHudVisible(false);
 		_settingsMenu.Open();
+	}
+
+	private void OnSettingsClosed()
+	{
+		SetHudVisible(true);
 	}
 	
 	private void OnHousePressed()
@@ -58,18 +87,13 @@ public partial class HudScript : CanvasLayer
 		}
 	}
 
-    public override void _ExitTree()
-    {
-        if (GameManager.Instance != null)
-		{
-			GameManager.Instance.OnDataChanged -= UpdateUI;
-		}
-
-		_settingsButton.Pressed -= OnSettingsButtonPressed;
-		houseButton.Pressed -= OnHousePressed;
-		cycleForwards.Pressed -= OnForwardPressed;
-		cycleBackwards.Pressed -= OnBackwardPressed;
-    }
+	private void SetHudVisible(bool visible)
+	{
+		topPanel.Visible = visible;
+		downContainer.Visible = visible;
+		bottomBar.Visible = visible;
+		_settingsButton.Visible = visible;
+	}
 
 	private void UpdateUI()
 	{

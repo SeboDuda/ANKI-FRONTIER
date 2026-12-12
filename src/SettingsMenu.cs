@@ -3,6 +3,7 @@ using System;
 
 public partial class SettingsMenu : Control
 {
+	public event Action OnMenuClosed;
 
 	[Export] private Button _closeMenuButton;
 	[Export] private Button _menuQuitButton;
@@ -15,6 +16,13 @@ public partial class SettingsMenu : Control
 		Hide();
 	}
 
+    public override void _ExitTree()
+    {
+        _closeMenuButton.Pressed -= OnCloseMenuButtonPressed;
+		_menuQuitButton.Pressed -= OnMenuQuitButtonPressed;
+    }
+
+
 	public void Open()
 	{
 		Show();
@@ -23,6 +31,7 @@ public partial class SettingsMenu : Control
 	private void OnCloseMenuButtonPressed()
 	{
 		Hide();
+		OnMenuClosed?.Invoke();
 	}
 
 	private void OnMenuQuitButtonPressed()
