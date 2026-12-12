@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bgsxbny8uxysu"]
+
+[ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="2_80sfk"]
+[ext_resource type="Script" uid="uid://dxwkjqa1irpw4" path="res://src/CameraScript.cs" id="2_bnhfa"]
+
+[node name="StarMap" type="Control" unique_id=1991949296]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=782553388]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=76615098]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sun" type="Sprite2D" parent="." unique_id=796500410]
+position = Vector2(-560, 0)
+texture = ExtResource("2_80sfk")
+
+[node name="Earth" type="Sprite2D" parent="." unique_id=291212276]
+position = Vector2(-370, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_80sfk")
+
+[node name="Moon" type="Sprite2D" parent="." unique_id=342347199]
+position = Vector2(-250, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_80sfk")
+
+[node name="Mars" type="Sprite2D" parent="." unique_id=217938308]
+position = Vector2(-120, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_80sfk")
+
+[node name="Phobos" type="Sprite2D" parent="." unique_id=2031229131]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_80sfk")
+
+[node name="Deimos" type="Sprite2D" parent="." unique_id=661482430]
+position = Vector2(120, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_80sfk")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1898952686]
+script = ExtResource("2_bnhfa")
+StartAtLeft = true

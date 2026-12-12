@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://ceol571qhshig"]
 
 [ext_resource type="Texture2D" uid="uid://cugo13ibdbl5e" path="res://sprites/MoonSurface_prototype.png" id="1_qem8x"]
+[ext_resource type="PackedScene" uid="uid://v4wt2tweu2gk" path="res://tscn/CameraScene.tscn" id="2_gdh2y"]
 [ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="2_n8d3q"]
 
 [node name="Planet" type="Node2D" unique_id=436834885]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=333556429]
-position = Vector2(0, 240)
+position = Vector2(0, 120)
 texture = ExtResource("1_qem8x")
-centered = false
+
+[node name="CameraScene" parent="." unique_id=1867770069 instance=ExtResource("2_gdh2y")]
 
 [node name="HUD" parent="." unique_id=1152822201 instance=ExtResource("2_n8d3q")]

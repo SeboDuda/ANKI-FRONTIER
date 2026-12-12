@@ -13,6 +13,13 @@ texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfc43"]
+texture = ExtResource("2_edgae")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
 [node name="HUD" type="CanvasLayer" unique_id=1152822201 node_paths=PackedStringArray("_settingsButton", "_settingsMenu", "cycleForwards", "cycleBackwards", "houseButton")]
 script = ExtResource("1_cdsxa")
 _settingsButton = NodePath("SettingsButton")
@@ -53,11 +60,40 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=112761014]
+[node name="SettingsButton" type="Button" parent="." unique_id=2062088782]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+icon = ExtResource("2_pipsf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Menu" parent="." unique_id=355388710 instance=ExtResource("3_58nsf")]
+visible = false
+
+[node name="DownContainer" type="PanelContainer" parent="." unique_id=248386066]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -35.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_yfc43")
+
+[node name="ColorRect" type="ColorRect" parent="DownContainer" unique_id=1013525327]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=112761014]
+offset_left = 2.0
+offset_top = 330.0
+offset_right = 638.0
+offset_bottom = 358.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_bottom = 2
@@ -105,17 +141,3 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 text = ">>"
-
-[node name="SettingsButton" type="Button" parent="." unique_id=2062088782]
-anchors_preset = -1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
-icon = ExtResource("2_pipsf")
-icon_alignment = 1
-expand_icon = true
-
-[node name="Menu" parent="." unique_id=355388710 instance=ExtResource("3_58nsf")]
-visible = false

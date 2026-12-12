@@ -9,9 +9,19 @@ public partial class CameraScript : Camera2D
 
 	Vector2 startDrag;
 	[Export] float dragBoundary = 8f;
+	[Export] bool StartAtLeft = false;
 
-	float LimitR = 640;
-	float LimitL = -640;
+	float LimitR = 320;
+	float LimitL = -320;
+
+    public override void _Ready()
+    {
+        if (StartAtLeft == true)
+		{
+			Position = new Vector2(LimitL, Position.Y);
+		}
+    }
+
     public override void _Input(InputEvent @event)
     {
 		if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left)
