@@ -17,6 +17,7 @@ public partial class HudScript : CanvasLayer
 	[Export] private Button cycleForwards;
 	[Export] private Button cycleBackwards;
 	[Export] private Button houseButton;
+	[Export] private Button mapButton;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -33,6 +34,7 @@ public partial class HudScript : CanvasLayer
 		houseButton.Pressed += OnHousePressed;
 		cycleForwards.Pressed += OnForwardPressed;
 		cycleBackwards.Pressed += OnBackwardPressed;
+		mapButton.Pressed += OnMapPressed;
 
 		_settingsMenu.OnMenuClosed += OnSettingsClosed;
 
@@ -60,6 +62,7 @@ public partial class HudScript : CanvasLayer
 		cycleForwards.Pressed -= OnForwardPressed;
 		cycleBackwards.Pressed -= OnBackwardPressed;
 		_settingsMenu.OnMenuClosed -= OnSettingsClosed;
+		mapButton.Pressed -= OnMapPressed;
     }
 
 	private void OnSettingsButtonPressed()
@@ -116,6 +119,11 @@ public partial class HudScript : CanvasLayer
 		{
 			_scienceLabel.Text = $"Science Points: {GameManager.Instance.SciencePoints:N0}";
 		}
+	}
+
+	private void OnMapPressed()
+	{
+		GetTree().ChangeSceneToFile("res://tscn/Map.tscn");
 	}
 
 	private void OnForwardPressed()

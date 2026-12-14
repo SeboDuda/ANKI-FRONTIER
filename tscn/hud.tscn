@@ -20,13 +20,14 @@ texture_margin_top = 3.0
 texture_margin_right = 3.0
 texture_margin_bottom = 3.0
 
-[node name="HUD" type="CanvasLayer" unique_id=1152822201 node_paths=PackedStringArray("_settingsButton", "_settingsMenu", "cycleForwards", "cycleBackwards", "houseButton")]
+[node name="HUD" type="CanvasLayer" unique_id=1152822201 node_paths=PackedStringArray("_settingsButton", "_settingsMenu", "cycleForwards", "cycleBackwards", "houseButton", "mapButton")]
 script = ExtResource("1_cdsxa")
 _settingsButton = NodePath("SettingsButton")
 _settingsMenu = NodePath("Menu")
 cycleForwards = NodePath("MarginContainer/HBoxContainer/CycleForward")
 cycleBackwards = NodePath("MarginContainer/HBoxContainer/CycleBack")
 houseButton = NodePath("MarginContainer/HBoxContainer/House")
+mapButton = NodePath("MarginContainer/HBoxContainer/Map")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1955406428]
 offset_right = 87.0
