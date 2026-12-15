@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bgsxbny8uxysu"]
 
 [ext_resource type="Shader" uid="uid://dw15pamojvblg" path="res://shaders/StarMap.gdshader" id="1_bnhfa"]
+[ext_resource type="Script" uid="uid://5ff00yleylnw" path="res://src/Map.cs" id="1_y15yi"]
 [ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="2_80sfk"]
 [ext_resource type="Script" uid="uid://dxwkjqa1irpw4" path="res://src/CameraScript.cs" id="2_bnhfa"]
 [ext_resource type="Script" uid="uid://bbslso66f4xdj" path="res://src/ColorRect_ShaderScript.cs" id="2_mf4ih"]
-[ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="5_khvae"]
+[ext_resource type="Texture2D" uid="uid://yisrr7sqk3be" path="res://sprites/CloseButton.png" id="5_khvae"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_80sfk"]
 shader = ExtResource("1_bnhfa")
@@ -39,13 +40,15 @@ size = Vector2(94, 94)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqnpc"]
 size = Vector2(66, 66)
 
-[node name="StarMap" type="Control" unique_id=1991949296]
+[node name="StarMap" type="Control" unique_id=1991949296 node_paths=PackedStringArray("closeMapButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_y15yi")
+closeMapButton = NodePath("CanvasLayer/CloseMap")
 
 [node name="BackgroundStars" type="CanvasLayer" parent="." unique_id=782553388]
 layer = -1
@@ -144,4 +147,39 @@ shape = SubResource("RectangleShape2D_sqnpc")
 script = ExtResource("2_bnhfa")
 StartAtLeft = true
 
-[node name="HUD" parent="." unique_id=1152822201 instance=ExtResource("5_khvae")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1614014076]
+
+[node name="CloseMap" type="Button" parent="CanvasLayer" unique_id=1528081285]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+icon = ExtResource("5_khvae")
+flat = true
+
+[node name="FlipUpPanel" type="PanelContainer" parent="CanvasLayer" unique_id=74525432]
+anchors_preset = -1
+anchor_left = 0.734
+anchor_top = 0.528
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.23999023
+offset_top = -0.08000183
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MainVBox" type="VBoxContainer" parent="CanvasLayer/FlipUpPanel" unique_id=1494355336]
+layout_mode = 2
+
+[node name="TopHbox" type="HBoxContainer" parent="CanvasLayer/FlipUpPanel/MainVBox" unique_id=1148120825]
+layout_mode = 2
+
+[node name="ClosePanel" type="Button" parent="CanvasLayer/FlipUpPanel/MainVBox/TopHbox" unique_id=789606926]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+icon = ExtResource("5_khvae")
+flat = true
+icon_alignment = 1

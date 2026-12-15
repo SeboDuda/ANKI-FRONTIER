@@ -4,14 +4,9 @@
 [ext_resource type="Theme" uid="uid://cij2g1ohliwhc" path="res://themes/general_theme.tres" id="2_b6bxa"]
 [ext_resource type="Resource" uid="uid://dlslt4wh4o2iu" path="res://resources/fly_mk1.tres" id="2_m8evp"]
 [ext_resource type="Resource" uid="uid://p2hrrmgyf8bx" path="res://resources/scout_01.tres" id="3_4hutu"]
-[ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="3_f6dym"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mqsch"]
-content_margin_left = 18.0
-content_margin_top = 18.0
-content_margin_right = 18.0
-content_margin_bottom = 18.0
-texture = ExtResource("3_f6dym")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtnfn"]
+bg_color = Color(0, 0, 0, 1)
 
 [node name="Hangar" type="Control" unique_id=1261905278 node_paths=PackedStringArray("_backButton", "_prevButton", "_nextButton", "_missionControlButton", "_nameLabel", "_creditsLabel", "_statsLabel", "_buildButton", "_rocketPreview")]
 layout_mode = 3
@@ -47,7 +42,6 @@ offset_bottom = 165.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_b6bxa")
-theme_override_styles/panel = SubResource("StyleBoxTexture_mqsch")
 
 [node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=173451963]
 layout_mode = 2
@@ -83,6 +77,7 @@ text = "Next"
 [node name="InfoPanel" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1245202009]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtnfn")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/InfoPanel" unique_id=253906726]
 layout_mode = 2

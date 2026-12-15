@@ -8,18 +8,7 @@
 [ext_resource type="Resource" uid="uid://tgob4yqng3my" path="res://resources/deimos.tres" id="5_vtnfn"]
 [ext_resource type="Resource" uid="uid://dwoujmq25wla3" path="res://resources/jupiter.tres" id="6_6sd4l"]
 [ext_resource type="Resource" uid="uid://cj1p1s12aghrx" path="res://resources/callisto.tres" id="7_0p5s7"]
-[ext_resource type="Texture2D" uid="uid://b1h5g7y5cgoc2" path="res://sprites/MonitorPanel 2.png" id="8_t51qj"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfc43"]
-content_margin_left = 15.0
-content_margin_top = 15.0
-content_margin_right = 15.0
-content_margin_bottom = 15.0
-texture = ExtResource("8_t51qj")
-texture_margin_left = 3.0
-texture_margin_top = 3.0
-texture_margin_right = 3.0
-texture_margin_bottom = 3.0
+[ext_resource type="Theme" uid="uid://cij2g1ohliwhc" path="res://themes/general_theme.tres" id="8_t51qj"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_u6i1u"]
 
@@ -65,7 +54,7 @@ offset_right = 181.0
 offset_bottom = 165.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_yfc43")
+theme = ExtResource("8_t51qj")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1352463047]
 layout_mode = 2

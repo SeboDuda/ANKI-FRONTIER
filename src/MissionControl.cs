@@ -89,7 +89,8 @@ public partial class MissionControl : Control
 	//switches to a scene where you pick a destination
 	private void OnPickPressed()
 	{
-		// change to map scene
+		GameManager.Instance.IsSelecting = true;
+		GetTree().ChangeSceneToFile("res://tscn/Map.tscn");
 	}
 
 	//cycles rocket previews

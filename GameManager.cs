@@ -20,9 +20,12 @@ public partial class GameManager : Node
 
 	public event Action OnDataChanged;
 
+	public bool IsSelecting = false;
+
 	public List<StarVehicleBlueprint> OwnedRockets { get; set; } = new List<StarVehicleBlueprint>();
 	public StarVehicleBlueprint SelectedRocket { get; private set; }
 	public PlanetData ActivePlanet { get; set; }
+	public PlanetData SelectedDestination = null;
 	public int CurrentPlanetIndex { get; set; } = 0;
 
 

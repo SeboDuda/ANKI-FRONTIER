@@ -123,6 +123,7 @@ public partial class HudScript : CanvasLayer
 
 	private void OnMapPressed()
 	{
+		GameManager.Instance.IsSelecting = false;
 		GetTree().ChangeSceneToFile("res://tscn/Map.tscn");
 	}
 

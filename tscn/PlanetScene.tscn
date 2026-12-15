@@ -32,7 +32,7 @@ script = ExtResource("2_jb64o")
 Camera = NodePath("../../Camera")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=333556429]
-position = Vector2(0, 120)
+position = Vector2(0, 85)
 texture = ExtResource("1_qem8x")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=791807394]
