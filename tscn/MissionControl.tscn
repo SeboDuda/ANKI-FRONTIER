@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://g6ccqhfgkeon"]
 
 [ext_resource type="Script" uid="uid://cicl5whkoip8q" path="res://src/MissionControl.cs" id="1_af2ih"]
-[ext_resource type="Texture2D" uid="uid://dtkoib70ki0ub" path="res://sprites/Panel-prototype.png" id="2_xgv85"]
 [ext_resource type="Resource" uid="uid://f4no3py0xyaj" path="res://resources/moon.tres" id="4_6450s"]
 [ext_resource type="Resource" uid="uid://b2ibdoiva2bub" path="res://resources/phobos.tres" id="4_t51qj"]
 [ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="4_u6i1u"]
@@ -9,13 +8,18 @@
 [ext_resource type="Resource" uid="uid://tgob4yqng3my" path="res://resources/deimos.tres" id="5_vtnfn"]
 [ext_resource type="Resource" uid="uid://dwoujmq25wla3" path="res://resources/jupiter.tres" id="6_6sd4l"]
 [ext_resource type="Resource" uid="uid://cj1p1s12aghrx" path="res://resources/callisto.tres" id="7_0p5s7"]
+[ext_resource type="Texture2D" uid="uid://b1h5g7y5cgoc2" path="res://sprites/MonitorPanel 2.png" id="8_t51qj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfc43"]
 content_margin_left = 15.0
 content_margin_top = 15.0
 content_margin_right = 15.0
 content_margin_bottom = 15.0
-texture = ExtResource("2_xgv85")
+texture = ExtResource("8_t51qj")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_u6i1u"]
 
@@ -57,15 +61,11 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -175.0
 offset_top = -165.0
-offset_right = 175.0
+offset_right = 181.0
 offset_bottom = 165.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_yfc43")
-
-[node name="SolidBackground" type="ColorRect" parent="PanelContainer" unique_id=1933337139]
-layout_mode = 2
-color = Color(0, 0, 0, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1352463047]
 layout_mode = 2

@@ -15,6 +15,30 @@ shader_parameter/star_density = 0.25
 shader_parameter/twinkle_speed = 2.0
 shader_parameter/camera_offset = Vector2(0, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfc43"]
+size = Vector2(128, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khvae"]
+size = Vector2(96, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y15yi"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5eqay"]
+size = Vector2(98, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jmrr"]
+size = Vector2(66, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yebj2"]
+size = Vector2(66, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38woq"]
+size = Vector2(94, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqnpc"]
+size = Vector2(66, 66)
+
 [node name="StarMap" type="Control" unique_id=1991949296]
 layout_mode = 3
 anchors_preset = 15
@@ -37,44 +61,84 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("2_mf4ih")
 Camera = NodePath("../../Camera")
 
-[node name="Sun" type="Sprite2D" parent="." unique_id=796500410]
+[node name="SunShape" type="Area2D" parent="." unique_id=1221695670]
 position = Vector2(-560, 0)
+
+[node name="SunSprite" type="Sprite2D" parent="SunShape" unique_id=796500410]
 texture = ExtResource("2_80sfk")
 
-[node name="Earth" type="Sprite2D" parent="." unique_id=291212276]
+[node name="SunCollision" type="CollisionShape2D" parent="SunShape" unique_id=1123684799]
+shape = SubResource("RectangleShape2D_yfc43")
+
+[node name="EarthShape" type="Area2D" parent="." unique_id=459170819]
 position = Vector2(-350, 0)
+
+[node name="EarthSprite" type="Sprite2D" parent="EarthShape" unique_id=291212276]
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_80sfk")
 
-[node name="Moon" type="Sprite2D" parent="." unique_id=342347199]
+[node name="EarthCollision" type="CollisionShape2D" parent="EarthShape" unique_id=1923778062]
+shape = SubResource("RectangleShape2D_khvae")
+
+[node name="MoonShape" type="Area2D" parent="." unique_id=716868828]
 position = Vector2(-200, 0)
+
+[node name="MoonSprite" type="Sprite2D" parent="MoonShape" unique_id=342347199]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_80sfk")
 
-[node name="Mars" type="Sprite2D" parent="." unique_id=217938308]
+[node name="MoonCollision" type="CollisionShape2D" parent="MoonShape" unique_id=1621128300]
+shape = SubResource("RectangleShape2D_y15yi")
+
+[node name="MarsShape" type="Area2D" parent="." unique_id=316808836]
 position = Vector2(-60, 0)
+
+[node name="MarsShape" type="Sprite2D" parent="MarsShape" unique_id=217938308]
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_80sfk")
 
-[node name="Phobos" type="Sprite2D" parent="." unique_id=2031229131]
+[node name="MarsCollision" type="CollisionShape2D" parent="MarsShape" unique_id=624778297]
+shape = SubResource("RectangleShape2D_5eqay")
+
+[node name="PhobosShape" type="Area2D" parent="." unique_id=2136231512]
 position = Vector2(80, 0)
+
+[node name="PhobosShape" type="Sprite2D" parent="PhobosShape" unique_id=2031229131]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_80sfk")
 
-[node name="Deimos" type="Sprite2D" parent="." unique_id=661482430]
+[node name="PhobosCollision" type="CollisionShape2D" parent="PhobosShape" unique_id=604161694]
+shape = SubResource("RectangleShape2D_1jmrr")
+
+[node name="DeimosShape" type="Area2D" parent="." unique_id=1852105463]
 position = Vector2(220, 0)
+
+[node name="DeimosShape" type="Sprite2D" parent="DeimosShape" unique_id=661482430]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_80sfk")
 
-[node name="Jupiter" type="Sprite2D" parent="." unique_id=603038762]
+[node name="DeimosCollision" type="CollisionShape2D" parent="DeimosShape" unique_id=1194773984]
+shape = SubResource("RectangleShape2D_yebj2")
+
+[node name="JupiterShape" type="Area2D" parent="." unique_id=1198695404]
 position = Vector2(360, 0)
+
+[node name="JupiterSprite" type="Sprite2D" parent="JupiterShape" unique_id=603038762]
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_80sfk")
 
-[node name="Callisto" type="Sprite2D" parent="." unique_id=735764975]
+[node name="JupiterCollision" type="CollisionShape2D" parent="JupiterShape" unique_id=1771477366]
+shape = SubResource("RectangleShape2D_38woq")
+
+[node name="CallistoShape" type="Area2D" parent="." unique_id=144922935]
 position = Vector2(500, 0)
+
+[node name="CallistoSprite" type="Sprite2D" parent="CallistoShape" unique_id=735764975]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_80sfk")
+
+[node name="CallistoCollision" type="CollisionShape2D" parent="CallistoShape" unique_id=410052760]
+shape = SubResource("RectangleShape2D_sqnpc")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1898952686]
 script = ExtResource("2_bnhfa")
