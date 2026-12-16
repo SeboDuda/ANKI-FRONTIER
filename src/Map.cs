@@ -4,6 +4,8 @@ using System;
 public partial class Map : Control
 {
 	[Export] private Button closeMapButton;
+	[Export] private Button closePanel;
+	[Export] private PanelContainer flipUpContainer;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -19,5 +21,10 @@ public partial class Map : Control
 		{
 			GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
 		}
+	}
+
+	private void OnPlanetSelected()
+	{
+		
 	}
 }

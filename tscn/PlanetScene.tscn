@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="2_n8d3q"]
 [ext_resource type="Shader" uid="uid://dw15pamojvblg" path="res://shaders/StarMap.gdshader" id="4_bh4n8"]
 [ext_resource type="Script" uid="uid://dxwkjqa1irpw4" path="res://src/CameraScript.cs" id="4_jb64o"]
+[ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="6_2qm7s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gdh2y"]
 shader = ExtResource("4_bh4n8")
@@ -14,6 +15,9 @@ shader_parameter/grid_size = 32.0
 shader_parameter/star_density = 0.34
 shader_parameter/twinkle_speed = 1.0
 shader_parameter/camera_offset = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfc43"]
+size = Vector2(128, 128)
 
 [node name="Planet" type="Node2D" unique_id=436834885]
 
@@ -39,3 +43,13 @@ texture = ExtResource("1_qem8x")
 script = ExtResource("4_jb64o")
 
 [node name="HUD" parent="." unique_id=1152822201 instance=ExtResource("2_n8d3q")]
+
+[node name="RocketLanding" type="Area2D" parent="." unique_id=1133903434]
+position = Vector2(0, 40)
+scale = Vector2(0.5, 0.5)
+
+[node name="RocketSprite" type="Sprite2D" parent="RocketLanding" unique_id=1024434450]
+texture = ExtResource("6_2qm7s")
+
+[node name="RocketShape" type="CollisionShape2D" parent="RocketLanding" unique_id=1557878430]
+shape = SubResource("RectangleShape2D_yfc43")
