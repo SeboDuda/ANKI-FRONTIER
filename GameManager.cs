@@ -8,7 +8,7 @@ public partial class GameManager : Node
 
 	public static GameManager Instance{ get; private set; }
 
-	public string CurrentLocationName {get; private set; } = "Earth";
+	public string CurrentLocationName {get; private set; } = "";
 
 	public long Credits {get; private set; } = 500;
 

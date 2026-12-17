@@ -5,7 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="2_80sfk"]
 [ext_resource type="Script" uid="uid://dxwkjqa1irpw4" path="res://src/CameraScript.cs" id="2_bnhfa"]
 [ext_resource type="Script" uid="uid://bbslso66f4xdj" path="res://src/ColorRect_ShaderScript.cs" id="2_mf4ih"]
+[ext_resource type="Script" uid="uid://d4jxkgeqbdbdw" path="res://src/MapPlanet.cs" id="5_5eqay"]
 [ext_resource type="Texture2D" uid="uid://yisrr7sqk3be" path="res://sprites/CloseButton.png" id="5_khvae"]
+[ext_resource type="Resource" uid="uid://dalje4uime6bn" path="res://resources/earth.tres" id="6_1jmrr"]
+[ext_resource type="Resource" uid="uid://f4no3py0xyaj" path="res://resources/moon.tres" id="7_4by6l"]
+[ext_resource type="Resource" uid="uid://ba6vyso8wvmc" path="res://resources/mars.tres" id="8_olb3n"]
+[ext_resource type="Resource" uid="uid://b2ibdoiva2bub" path="res://resources/phobos.tres" id="9_nh6ad"]
+[ext_resource type="Resource" uid="uid://tgob4yqng3my" path="res://resources/deimos.tres" id="10_xnsdk"]
+[ext_resource type="Resource" uid="uid://dwoujmq25wla3" path="res://resources/jupiter.tres" id="11_moti0"]
+[ext_resource type="Resource" uid="uid://cj1p1s12aghrx" path="res://resources/callisto.tres" id="12_mknio"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_80sfk"]
 shader = ExtResource("1_bnhfa")
@@ -40,9 +48,7 @@ size = Vector2(94, 94)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqnpc"]
 size = Vector2(66, 66)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_yfc43"]
-
-[node name="StarMap" type="Control" unique_id=1991949296 node_paths=PackedStringArray("closeMapButton", "closePanel", "flipUpContainer")]
+[node name="StarMap" type="Control" unique_id=1991949296 node_paths=PackedStringArray("closeMapButton", "closePanel", "flipUpContainer", "planetSprite")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,6 +59,7 @@ script = ExtResource("1_y15yi")
 closeMapButton = NodePath("CanvasLayer/CloseMap")
 closePanel = NodePath("CanvasLayer/FlipUpPanel/MainVBox/TopHbox/ClosePanel")
 flipUpContainer = NodePath("CanvasLayer/FlipUpPanel")
+planetSprite = NodePath("CanvasLayer/FlipUpPanel/MainVBox/PlanetPreview/PlanetAnimation")
 
 [node name="BackgroundStars" type="CanvasLayer" parent="." unique_id=782553388]
 layer = -1
@@ -64,6 +71,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("2_mf4ih")
 Camera = NodePath("../../Camera")
@@ -79,6 +87,8 @@ shape = SubResource("RectangleShape2D_yfc43")
 
 [node name="EarthShape" type="Area2D" parent="." unique_id=459170819]
 position = Vector2(-350, 0)
+script = ExtResource("5_5eqay")
+data = ExtResource("6_1jmrr")
 
 [node name="EarthSprite" type="Sprite2D" parent="EarthShape" unique_id=291212276]
 scale = Vector2(0.75, 0.75)
@@ -89,6 +99,8 @@ shape = SubResource("RectangleShape2D_khvae")
 
 [node name="MoonShape" type="Area2D" parent="." unique_id=716868828]
 position = Vector2(-200, 0)
+script = ExtResource("5_5eqay")
+data = ExtResource("7_4by6l")
 
 [node name="MoonSprite" type="Sprite2D" parent="MoonShape" unique_id=342347199]
 scale = Vector2(0.5, 0.5)
@@ -99,6 +111,8 @@ shape = SubResource("RectangleShape2D_y15yi")
 
 [node name="MarsShape" type="Area2D" parent="." unique_id=316808836]
 position = Vector2(-60, 0)
+script = ExtResource("5_5eqay")
+data = ExtResource("8_olb3n")
 
 [node name="MarsShape" type="Sprite2D" parent="MarsShape" unique_id=217938308]
 scale = Vector2(0.75, 0.75)
@@ -109,6 +123,8 @@ shape = SubResource("RectangleShape2D_5eqay")
 
 [node name="PhobosShape" type="Area2D" parent="." unique_id=2136231512]
 position = Vector2(80, 0)
+script = ExtResource("5_5eqay")
+data = ExtResource("9_nh6ad")
 
 [node name="PhobosShape" type="Sprite2D" parent="PhobosShape" unique_id=2031229131]
 scale = Vector2(0.5, 0.5)
@@ -119,6 +135,8 @@ shape = SubResource("RectangleShape2D_1jmrr")
 
 [node name="DeimosShape" type="Area2D" parent="." unique_id=1852105463]
 position = Vector2(220, 0)
+script = ExtResource("5_5eqay")
+data = ExtResource("10_xnsdk")
 
 [node name="DeimosShape" type="Sprite2D" parent="DeimosShape" unique_id=661482430]
 scale = Vector2(0.5, 0.5)
@@ -129,6 +147,8 @@ shape = SubResource("RectangleShape2D_yebj2")
 
 [node name="JupiterShape" type="Area2D" parent="." unique_id=1198695404]
 position = Vector2(360, 0)
+script = ExtResource("5_5eqay")
+data = ExtResource("11_moti0")
 
 [node name="JupiterSprite" type="Sprite2D" parent="JupiterShape" unique_id=603038762]
 scale = Vector2(0.75, 0.75)
@@ -139,6 +159,8 @@ shape = SubResource("RectangleShape2D_38woq")
 
 [node name="CallistoShape" type="Area2D" parent="." unique_id=144922935]
 position = Vector2(500, 0)
+script = ExtResource("5_5eqay")
+data = ExtResource("12_mknio")
 
 [node name="CallistoSprite" type="Sprite2D" parent="CallistoShape" unique_id=735764975]
 scale = Vector2(0.5, 0.5)
@@ -201,9 +223,9 @@ custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PlanetAnimation" type="AnimatedSprite2D" parent="CanvasLayer/FlipUpPanel/MainVBox/PlanetPreview" unique_id=2031576594]
-position = Vector2(24, 24)
-sprite_frames = SubResource("SpriteFrames_yfc43")
+[node name="PlanetAnimation" type="Sprite2D" parent="CanvasLayer/FlipUpPanel/MainVBox/PlanetPreview" unique_id=1601792217]
+position = Vector2(86, 50)
+scale = Vector2(5, 5)
 
 [node name="Button" type="Button" parent="CanvasLayer/FlipUpPanel/MainVBox" unique_id=936494713]
 custom_minimum_size = Vector2(50, 1)
