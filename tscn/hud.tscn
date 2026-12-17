@@ -16,7 +16,7 @@ texture_margin_bottom = 10.0
 
 [node name="HUD" type="CanvasLayer" unique_id=1152822201 node_paths=PackedStringArray("_settingsButton", "_settingsMenu", "cycleForwards", "cycleBackwards", "houseButton", "mapButton")]
 script = ExtResource("1_cdsxa")
-_settingsButton = NodePath("SettingsButton")
+_settingsButton = NodePath("MarginContainer/HBoxContainer/SettingsButton")
 _settingsMenu = NodePath("Menu")
 cycleForwards = NodePath("MarginContainer/HBoxContainer/CycleForward")
 cycleBackwards = NodePath("MarginContainer/HBoxContainer/CycleBack")
@@ -24,69 +24,76 @@ houseButton = NodePath("MarginContainer/HBoxContainer/House")
 mapButton = NodePath("MarginContainer/HBoxContainer/Map")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1955406428]
-offset_right = 87.0
-offset_bottom = 82.0
+anchors_preset = -1
+anchor_top = -0.053000003
+anchor_right = 1.0
+anchor_bottom = 0.1
+offset_left = -20.0
+offset_top = 0.08000183
+offset_right = 20.0
+grow_horizontal = 2
 theme = ExtResource("2_imv3k")
 theme_override_styles/panel = SubResource("StyleBoxTexture_imv3k")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=162897078]
-layout_mode = 2
+[node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=1311233137]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_right = 330.0
+offset_bottom = 30.0
+grow_horizontal = 2
 
-[node name="Location" type="Label" parent="PanelContainer/VBoxContainer" unique_id=38457489]
+[node name="Credits" type="Label" parent="VBoxContainer" unique_id=2047512680]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Credits" type="Label" parent="PanelContainer/VBoxContainer" unique_id=2047512680]
+[node name="Location" type="Label" parent="VBoxContainer" unique_id=38457489]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SciencePoints" type="Label" parent="PanelContainer/VBoxContainer" unique_id=210398295]
+[node name="SciencePoints" type="Label" parent="VBoxContainer" unique_id=210398295]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="SettingsButton" type="Button" parent="." unique_id=2062088782]
-anchors_preset = -1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
-icon = ExtResource("2_pipsf")
-icon_alignment = 1
-expand_icon = true
 
 [node name="Menu" parent="." unique_id=355388710 instance=ExtResource("3_58nsf")]
 visible = false
 
 [node name="DownContainer" type="PanelContainer" parent="." unique_id=248386066]
-anchors_preset = 12
+anchors_preset = -1
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -13.0
+offset_left = -344.0
 offset_top = -35.0
-offset_right = 13.0
+offset_right = 344.0
 offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("2_imv3k")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=112761014]
-offset_left = 2.0
-offset_top = 330.0
-offset_right = 638.0
-offset_bottom = 358.0
+anchors_preset = -1
+anchor_left = 0.003
+anchor_top = 0.91700006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.07999992
+offset_top = -0.120025635
+offset_right = -2.0
+offset_bottom = -2.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 theme_override_constants/margin_bottom = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=979913830]
@@ -106,9 +113,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Tech"
 
-[node name="Spacer2" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1460045538]
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer" unique_id=367001940]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=2062088782]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+icon = ExtResource("2_pipsf")
+icon_alignment = 1
+expand_icon = true
 
 [node name="House" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1465585604]
 layout_mode = 2

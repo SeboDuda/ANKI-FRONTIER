@@ -107,7 +107,7 @@ public partial class HudScript : CanvasLayer
 
 		if (_locationLabel != null)
 		{
-			_locationLabel.Text = $"Location: {GameManager.Instance.CurrentLocationName}";
+			_locationLabel.Text = $"{GameManager.Instance.CurrentLocationName}";
 		}
 
 		if (_creditsLabel != null)
