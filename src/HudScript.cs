@@ -78,6 +78,7 @@ public partial class HudScript : CanvasLayer
 	
 	private void OnHousePressed()
 	{
+		GameManager.Instance.SetLocation("Earth");
 		GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
 	}
 
@@ -117,7 +118,7 @@ public partial class HudScript : CanvasLayer
 
 		if (_scienceLabel != null)
 		{
-			_scienceLabel.Text = $"Science Points: {GameManager.Instance.SciencePoints:N0}";
+			_scienceLabel.Text = $"Research points: {GameManager.Instance.SciencePoints:N0}";
 		}
 	}
 
@@ -137,7 +138,6 @@ public partial class HudScript : CanvasLayer
 	private void OnBackwardPressed()
 	{
 		if (GameManager.Instance == null) return;
-
 		GameManager.Instance.CyclePlanets(-1);
 		SwitchToPlanet();
 	}
@@ -151,9 +151,12 @@ public partial class HudScript : CanvasLayer
 		
 		if (viewedRocket.CurrentLocation == null)
 		{
+			GameManager.Instance.SetLocation("Earth");
 			GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
-		} else
+		}
+		else
 		{
+			GameManager.Instance.SetLocation(viewedRocket.CurrentLocation.PlanetName);
 			GetTree().ChangeSceneToFile("res://tscn/PlanetScene.tscn");
 		}
 	}

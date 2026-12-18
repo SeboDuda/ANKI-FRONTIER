@@ -42,16 +42,30 @@ public partial class MissionControl : Control
 
 		if (GameManager.Instance != null)
 		{
+			_selectedPlanet = GameManager.Instance.SelectedDestination;
 			GameManager.Instance.OnDataChanged += UpdateDisplay;
 		}
 
 		var _gridButtons = _destGrid.GetChildren();
 		for(int i = 0; i < _gridButtons.Count; i++)
 		{
-			if (_gridButtons[i] is Button btn && i < Planets.Length)
+			if (_gridButtons[i] is Button btn)
 			{
-				PlanetData selectedPlanet = Planets[i];
-				btn.Toggled += (bool isPressed) => OnDestinationToggled(isPressed, selectedPlanet);
+				if (i == 4)
+				{
+					btn.Disabled = true;
+					continue;
+				}
+				if (i < Planets.Length)
+				{
+					PlanetData selectedPlanet = Planets[i];
+					btn.Toggled += (bool isPressed) => OnDestinationToggled(isPressed, selectedPlanet);
+
+					if (_selectedPlanet == selectedPlanet)
+					{
+						btn.SetPressedNoSignal(true);
+					}
+				}
 			}
 		}
 
@@ -83,6 +97,7 @@ public partial class MissionControl : Control
 		if (vehicle.CurrentLocation != null || vehicle.MaxDistance < _selectedPlanet.PlanetDistance) return;
 
 		vehicle.CurrentLocation = _selectedPlanet;
+		GameManager.Instance.SelectedDestination = null;
 		GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
 	}
 	
@@ -168,10 +183,16 @@ public partial class MissionControl : Control
 		if (isPressed)
 		{
 			_selectedPlanet = planet;
-		} else if (_selectedPlanet == planet)
+		} 
+		else if (_selectedPlanet == planet)
 		{
 			_selectedPlanet = null;
 		}
+		if (GameManager.Instance != null)
+		{
+			GameManager.Instance.SelectedDestination = _selectedPlanet;
+		}
+		
 		UpdateDisplay();
 	}
 }

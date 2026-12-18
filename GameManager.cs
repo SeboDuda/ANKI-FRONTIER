@@ -8,7 +8,7 @@ public partial class GameManager : Node
 
 	public static GameManager Instance{ get; private set; }
 
-	public string CurrentLocationName {get; private set; } = "";
+	public string CurrentLocationName {get; private set; } = "Earth";
 
 	public long Credits {get; private set; } = 500;
 
@@ -24,7 +24,6 @@ public partial class GameManager : Node
 
 	public List<StarVehicleBlueprint> OwnedRockets { get; set; } = new List<StarVehicleBlueprint>();
 	public StarVehicleBlueprint SelectedRocket { get; private set; }
-	public PlanetData ActivePlanet { get; set; }
 	public PlanetData SelectedDestination = null;
 	public int CurrentPlanetIndex { get; set; } = 0;
 
@@ -129,7 +128,7 @@ public partial class GameManager : Node
 		OnDataChanged?.Invoke();
 	}
 
-	public void AddSP(long Amount)
+	public void AddRP(long Amount)
 	{
 		SciencePoints += Amount;
 		OnDataChanged?.Invoke();

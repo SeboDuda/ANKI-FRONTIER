@@ -48,7 +48,7 @@ size = Vector2(94, 94)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqnpc"]
 size = Vector2(66, 66)
 
-[node name="StarMap" type="Control" unique_id=1991949296 node_paths=PackedStringArray("closeMapButton", "closePanel", "flipUpContainer", "planetSprite")]
+[node name="StarMap" type="Control" unique_id=1991949296 node_paths=PackedStringArray("closeMapButton", "closePanel", "pickPlanet", "flipUpContainer", "planetSprite", "PlanetLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,8 +58,10 @@ grow_vertical = 2
 script = ExtResource("1_y15yi")
 closeMapButton = NodePath("CanvasLayer/CloseMap")
 closePanel = NodePath("CanvasLayer/FlipUpPanel/MainVBox/TopHbox/ClosePanel")
+pickPlanet = NodePath("CanvasLayer/FlipUpPanel/MainVBox/PickButton")
 flipUpContainer = NodePath("CanvasLayer/FlipUpPanel")
 planetSprite = NodePath("CanvasLayer/FlipUpPanel/MainVBox/PlanetPreview/PlanetAnimation")
+PlanetLabel = NodePath("CanvasLayer/FlipUpPanel/MainVBox/TopHbox/PlanetLabel")
 
 [node name="BackgroundStars" type="CanvasLayer" parent="." unique_id=782553388]
 layer = -1
@@ -202,7 +204,7 @@ layout_mode = 2
 [node name="TopHbox" type="HBoxContainer" parent="CanvasLayer/FlipUpPanel/MainVBox" unique_id=1148120825]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/FlipUpPanel/MainVBox/TopHbox" unique_id=405201449]
+[node name="PlanetLabel" type="Label" parent="CanvasLayer/FlipUpPanel/MainVBox/TopHbox" unique_id=405201449]
 layout_mode = 2
 text = "Panel"
 horizontal_alignment = 1
@@ -227,7 +229,7 @@ size_flags_vertical = 3
 position = Vector2(86, 50)
 scale = Vector2(5, 5)
 
-[node name="Button" type="Button" parent="CanvasLayer/FlipUpPanel/MainVBox" unique_id=936494713]
+[node name="PickButton" type="Button" parent="CanvasLayer/FlipUpPanel/MainVBox" unique_id=936494713]
 custom_minimum_size = Vector2(50, 1)
 layout_mode = 2
 text = "Pick"
