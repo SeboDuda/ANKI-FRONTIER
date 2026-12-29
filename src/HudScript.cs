@@ -125,6 +125,7 @@ public partial class HudScript : CanvasLayer
 	private void OnMapPressed()
 	{
 		GameManager.Instance.IsSelecting = false;
+		GameManager.Instance.LastSceneFile = GetTree().CurrentScene.SceneFilePath;
 		GetTree().ChangeSceneToFile("res://tscn/Map.tscn");
 	}
 

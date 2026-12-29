@@ -4,6 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://cxnn7r457nwa0" path="res://sprites/Button_prototype.png" id="2_0bsi3"]
 [ext_resource type="Texture2D" uid="uid://b1h5g7y5cgoc2" path="res://sprites/MonitorPanel 2.png" id="3_mqsch"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t51qj"]
+texture = ExtResource("2_0bsi3")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_af2ih"]
 texture = ExtResource("2_0bsi3")
 texture_margin_left = 5.0
@@ -24,6 +31,7 @@ texture_margin_bottom = 10.0
 
 [resource]
 Button/fonts/font = ExtResource("1_o06hx")
+Button/styles/hover = SubResource("StyleBoxTexture_t51qj")
 Button/styles/normal = SubResource("StyleBoxTexture_af2ih")
 Label/fonts/font = ExtResource("1_o06hx")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_0bsi3")

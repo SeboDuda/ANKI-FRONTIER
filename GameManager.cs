@@ -9,6 +9,7 @@ public partial class GameManager : Node
 	public static GameManager Instance{ get; private set; }
 
 	public string CurrentLocationName {get; private set; } = "Earth";
+	public string LastSceneFile {get; set;} = "res://tscn/Earth.tscn";
 
 	public long Credits {get; private set; } = 500;
 
@@ -25,6 +26,8 @@ public partial class GameManager : Node
 	public List<StarVehicleBlueprint> OwnedRockets { get; set; } = new List<StarVehicleBlueprint>();
 	public StarVehicleBlueprint SelectedRocket { get; private set; }
 	public PlanetData SelectedDestination = null;
+
+	//its a bit misleading, but it actually tracks which rocket im on, im using it while cycling ownedrockets... idk why i name stuff like i do
 	public int CurrentPlanetIndex { get; set; } = 0;
 
 

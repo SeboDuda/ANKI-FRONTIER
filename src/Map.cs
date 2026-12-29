@@ -46,7 +46,7 @@ public partial class Map : Control
 		}
 		else
 		{
-			GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
+			GetTree().ChangeSceneToFile(GameManager.Instance.LastSceneFile);
 		}
 	}
 

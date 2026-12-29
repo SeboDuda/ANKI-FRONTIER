@@ -98,6 +98,7 @@ public partial class MissionControl : Control
 
 		vehicle.CurrentLocation = _selectedPlanet;
 		GameManager.Instance.SelectedDestination = null;
+		GameManager.Instance.CurrentPlanetIndex = currentRocketIndex;
 		GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
 	}
 	

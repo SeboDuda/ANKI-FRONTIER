@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ceol571qhshig"]
 
-[ext_resource type="Texture2D" uid="uid://cugo13ibdbl5e" path="res://sprites/MoonSurface_prototype.png" id="1_qem8x"]
+[ext_resource type="Script" uid="uid://cwlhnpyajm60j" path="res://src/PlanetScene.cs" id="1_2qm7s"]
 [ext_resource type="Script" uid="uid://bbslso66f4xdj" path="res://src/ColorRect_ShaderScript.cs" id="2_jb64o"]
 [ext_resource type="PackedScene" uid="uid://ckpule2dogj4m" path="res://tscn/hud.tscn" id="2_n8d3q"]
 [ext_resource type="Shader" uid="uid://dw15pamojvblg" path="res://shaders/StarMap.gdshader" id="4_bh4n8"]
@@ -19,7 +19,16 @@ shader_parameter/camera_offset = Vector2(0, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yfc43"]
 size = Vector2(128, 128)
 
-[node name="Planet" type="Node2D" unique_id=436834885]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1v8d"]
+size = Vector2(128, 126)
+
+[node name="Planet" type="Node2D" unique_id=436834885 node_paths=PackedStringArray("BackgroundSprite", "RocketLanding", "RocketLandingArea", "OutpostSprite", "OutpostArea")]
+script = ExtResource("1_2qm7s")
+BackgroundSprite = NodePath("GroundSprite")
+RocketLanding = NodePath("RocketLanding/RocketSprite")
+RocketLandingArea = NodePath("RocketLanding")
+OutpostSprite = NodePath("Outpost/OutpostSprite")
+OutpostArea = NodePath("Outpost")
 
 [node name="BackgroundStars" type="CanvasLayer" parent="." unique_id=1181497241]
 layer = -1
@@ -35,9 +44,8 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("2_jb64o")
 Camera = NodePath("../../Camera")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=333556429]
+[node name="GroundSprite" type="Sprite2D" parent="." unique_id=333556429]
 position = Vector2(0, 85)
-texture = ExtResource("1_qem8x")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=791807394]
 script = ExtResource("4_jb64o")
@@ -45,6 +53,7 @@ script = ExtResource("4_jb64o")
 [node name="HUD" parent="." unique_id=1152822201 instance=ExtResource("2_n8d3q")]
 
 [node name="RocketLanding" type="Area2D" parent="." unique_id=1133903434]
+visible = false
 position = Vector2(0, 40)
 scale = Vector2(0.5, 0.5)
 
@@ -53,3 +62,15 @@ texture = ExtResource("6_2qm7s")
 
 [node name="RocketShape" type="CollisionShape2D" parent="RocketLanding" unique_id=1557878430]
 shape = SubResource("RectangleShape2D_yfc43")
+
+[node name="Outpost" type="Area2D" parent="." unique_id=905405551]
+visible = false
+position = Vector2(200, 40)
+scale = Vector2(0.5, 0.5)
+
+[node name="OutpostSprite" type="Sprite2D" parent="Outpost" unique_id=1554365342]
+texture = ExtResource("6_2qm7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Outpost" unique_id=1589625070]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_h1v8d")

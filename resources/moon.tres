@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bdyn1cawxuvgs" path="res://src/PlanetData.cs" id="1_g7rnc"]
 [ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="1_xxga0"]
+[ext_resource type="Texture2D" uid="uid://cugo13ibdbl5e" path="res://sprites/MoonSurface_prototype.png" id="2_fip42"]
 
 [resource]
 script = ExtResource("1_g7rnc")
 PlanetName = "Moon"
 PlanetDistance = 1
 PlanetPreview = ExtResource("1_xxga0")
+PlanetSurface = ExtResource("2_fip42")
 metadata/_custom_type_script = "uid://bdyn1cawxuvgs"
