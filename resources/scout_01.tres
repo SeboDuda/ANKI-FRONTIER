@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="StarVehicleBlueprint" format=3 uid="uid://p2hrrmgyf8bx"]
 
-[ext_resource type="Texture2D" uid="uid://4q4bb6xd4sgo" path="res://sprites/Earth 16x16.png" id="1_m1a4v"]
+[ext_resource type="Texture2D" uid="uid://b0nmhyh1ipon6" path="res://icon.svg" id="1_m1a4v"]
 [ext_resource type="Script" uid="uid://bbubomxf3g1ax" path="res://src/StarVehicleBlueprint.cs" id="1_xv0t6"]
 
 [resource]

@@ -33,12 +33,36 @@ public partial class PlanetScene : Node2D
 			GetTree().ChangeSceneToFile("res://tscn/Earth.tscn");
 			return;
 		}
-		
-		bool existsRocket = currentRocket != null && currentRocket.CurrentLocation.PlanetName == currentPlanet.PlanetName;
-		if (existsRocket){RocketLanding.Texture = currentRocket.RocketTexture; RocketLandingArea.Show(); BackgroundSprite.Texture = currentPlanet.PlanetSurface;}
-		else{RocketLandingArea.Hide();}
 
 		GameManager.Instance.SetLocation(currentPlanet.PlanetName);
+		UpdateUI();
+	}
+
+	private void UpdateUI()
+	{
+		if (currentPlanet == null) return;
+
+		BackgroundSprite.Texture = currentPlanet.PlanetSurface;
+		
+		bool existsRocket = currentRocket != null && currentRocket.CurrentLocation.PlanetName == currentPlanet.PlanetName;
+		if (existsRocket)
+		{
+			RocketLanding.Texture = currentRocket.RocketTexture; 
+			RocketLandingArea.Show();
+		}
+		else
+		{
+			RocketLandingArea.Hide();
+		}
+
+		if (currentPlanet.hasOutpost)
+		{
+			OutpostArea.Show();
+		}
+		else
+		{
+			OutpostArea.Hide();
+		}
 	}
 
 }

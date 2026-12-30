@@ -53,7 +53,6 @@ script = ExtResource("4_jb64o")
 [node name="HUD" parent="." unique_id=1152822201 instance=ExtResource("2_n8d3q")]
 
 [node name="RocketLanding" type="Area2D" parent="." unique_id=1133903434]
-visible = false
 position = Vector2(0, 40)
 scale = Vector2(0.5, 0.5)
 
@@ -64,7 +63,6 @@ texture = ExtResource("6_2qm7s")
 shape = SubResource("RectangleShape2D_yfc43")
 
 [node name="Outpost" type="Area2D" parent="." unique_id=905405551]
-visible = false
 position = Vector2(200, 40)
 scale = Vector2(0.5, 0.5)
 

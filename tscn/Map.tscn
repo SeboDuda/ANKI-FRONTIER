@@ -196,8 +196,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 0.3199768
 offset_top = 0.11999512
-grow_horizontal = 0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MainVBox" type="VBoxContainer" parent="CanvasLayer/FlipUpPanel" unique_id=1494355336]
 layout_mode = 2
@@ -228,7 +228,6 @@ size_flags_vertical = 3
 
 [node name="PlanetAnimation" type="Sprite2D" parent="CanvasLayer/FlipUpPanel/MainVBox/PlanetPreview" unique_id=1601792217]
 position = Vector2(86, 50)
-scale = Vector2(5, 5)
 
 [node name="PickButton" type="Button" parent="CanvasLayer/FlipUpPanel/MainVBox" unique_id=936494713]
 custom_minimum_size = Vector2(50, 1)
